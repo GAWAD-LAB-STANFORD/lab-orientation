@@ -16,7 +16,7 @@
       "skills": [
         "lab-orientation"
       ],
-      "existing": "lab-orientation in gawad-lab-onboarding 0.1.0, in review before release",
+      "existing": "lab-orientation in gawad-lab-onboarding 0.1.0, in review in pull request #2 of Gawad-Lab-Co-Scientists",
       "to_build": "Release it to every seat through organization sync."
     },
     {
@@ -52,27 +52,27 @@
       "skills": [
         "lab-project-setup"
       ],
-      "existing": "lab-project-setup in gawad-lab-onboarding 0.1.0, in review before release. It was tested end to end on a test project.",
+      "existing": "lab-project-setup in gawad-lab-onboarding 0.1.0, in review in pull request #2 of Gawad-Lab-Co-Scientists. It was tested end to end on a test project.",
       "to_build": "Release it to every seat through organization sync."
     },
     {
       "id": "04",
-      "stage": "Lab marketplace",
+      "stage": "Gawad-Lab-Co-Scientists",
       "tag": "TOOLS",
       "who": "agent",
       "status": "partial",
-      "title": "Lab marketplace",
+      "title": "Co-Scientists plugins",
       "lines": [
-        "Private repo, two plugins.",
-        "Org settings will make the",
-        "lab plugins Required."
+        "Gawad-Lab-Co-Scientists, a",
+        "private marketplace. Org settings",
+        "will make the plugins Required."
       ],
       "skills": [
         "gawad-lab-toolkit 0.1.0",
         "gawad-lab-onboarding 0.1.0"
       ],
-      "existing": "gawad-lab-toolkit 0.1.0 and gawad-lab-onboarding 0.1.0. The marketplace repository is private.",
-      "to_build": "Chuck will sync the marketplace in the Gawad Lab organization's settings and mark the lab plugins Required."
+      "existing": "The private marketplace Gawad-Lab-Co-Scientists holds gawad-lab-toolkit 0.1.0. gawad-lab-onboarding 0.1.0 is in review in pull request #2.",
+      "to_build": "Chuck will sync Gawad-Lab-Co-Scientists in the Gawad Lab organization's settings and mark the lab plugins Required."
     }
   ],
   "weekly": [
@@ -147,7 +147,7 @@
         "lab-week-log (R figures)",
         "+ lab-pipelines"
       ],
-      "existing": "lab-week-log writes and runs R figures, and the SH800 skills cover flow cytometry. Neither is in the lab marketplace yet.",
+      "existing": "lab-week-log writes and runs R figures, and the SH800 skills cover flow cytometry. Neither is in Gawad-Lab-Co-Scientists yet.",
       "to_build": "lab-pipelines will submit the lab's Sherlock pipelines and read their outputs back into R."
     },
     {
@@ -200,7 +200,7 @@
       "skills": [
         "lab-schedule, lab-week-log"
       ],
-      "existing": "lab-schedule (goals, milestones, tasks), one project per run. lab-week-log (day-by-day plan) is in Chuck's account and not yet in the marketplace.",
+      "existing": "lab-schedule (goals, milestones, tasks), one project per run. lab-week-log (day-by-day plan) is in Chuck's account and not yet in Gawad-Lab-Co-Scientists.",
       "to_build": "lab-weekly-report will open next week's check-in by reading Chuck's response back."
     }
   ],
@@ -237,7 +237,7 @@
     "skills": [
       "lab-paper-assembly"
     ],
-    "existing": "Chuck's discovery-paper and methods-paper writing skills, which are in his Claude account and not in the marketplace.",
+    "existing": "Chuck's discovery-paper and methods-paper writing skills, which are in his Claude account and not in Gawad-Lab-Co-Scientists.",
     "to_build": "lab-paper-assembly will draft a paper's Methods and Results from the dated entries in methods/ and results/."
   }
 }

@@ -17,7 +17,7 @@
       "key": "stop",
       "label": "Stop",
       "kind": "direction",
-      "effect": "The project closes in the registry with Chuck's reason. Its days move to the member's other projects, or to a project Chuck names."
+      "effect": "The project's status in project.json becomes stopped, with Chuck's reason and the date. Its days move to the member's other projects, or to a project Chuck names."
     },
     {
       "key": "unblock",
@@ -45,7 +45,7 @@
       "questions": [
         {
           "key": "plan",
-          "ask": "Which planned items got done, which slipped and which were dropped? For each slip, give the reason and the new date. What did you work on that was not in the plan, and which aim did it serve?",
+          "ask": "Which planned tasks got done, which slipped and which were dropped? For each slip, give the reason and the new date. What did you work on that was not in the plan, and which short-term goal did it serve?",
           "ask_if": "last week's check-in exists",
           "informs": [
             "continue",
@@ -69,17 +69,17 @@
       "questions": [
         {
           "key": "result",
-          "ask": "What is the headline result? Give the figure, n as patients and as cells, how the positive and negative controls behaved, and the file or command each number came from. If there is no new result, say so.",
+          "ask": "What is the headline result? Give the figure, n as patients and as cells, how the positive and negative controls behaved, the statistical test with the effect size, its confidence interval and the p value, and the file or command each number came from. If there is no new result, say so.",
           "informs": [
             "continue",
             "change",
             "stop"
           ],
-          "saves_to": "results"
+          "saves_to": "results/"
         },
         {
           "key": "meaning",
-          "ask": "Is the result solid, suggestive, or in need of a repeat? What does it mean for the aim's hypothesis, and what would a skeptic say?",
+          "ask": "Is the result solid, suggestive, or in need of a repeat? What does it mean for the short-term goal it serves and for the project's question, and what would a skeptic say?",
           "ask_if": "{q:result} reports a result",
           "informs": [
             "continue",
@@ -118,8 +118,19 @@
       "scope": "project",
       "questions": [
         {
+          "key": "dates",
+          "ask": "For the long-term objective and each open short-term goal, does the estimated completion date in project.json still hold? For each date that moved, give the new date and the reason. Is any goal done or dropped? For a done goal, name the results/ entry that meets its done-when. If no short-term goal is left open, what is the next one, with its done-when and its date?",
+          "informs": [
+            "continue",
+            "change",
+            "stop",
+            "rebalance"
+          ],
+          "saves_to": "project.json"
+        },
+        {
           "key": "next",
-          "ask": "What are next week's one to three goals, and which aim does each serve? What result would tell you to stop or change course? Is each open goal's estimated completion date still realistic? If not, give the new date and the reason.",
+          "ask": "What are next week's one to three tasks, and which short-term goal does each serve? What result would tell you to stop or change course?",
           "informs": [
             "continue",
             "change",
@@ -134,9 +145,9 @@
       "questions": [
         {
           "key": "method",
-          "ask": "Did a method run for the first time or change this week? Name the protocol or script, its version, the software versions and what changed.",
+          "ask": "Did a method run for the first time or change this week? For each, give the protocol or script with its version or commit, the reagents with catalog and lot numbers, the software versions and reference build, the parameters that change the result, and the samples as patients and as cells.",
           "informs": [],
-          "saves_to": "methods"
+          "saves_to": "methods/"
         }
       ]
     },
@@ -159,10 +170,12 @@
     "something waits on Chuck in {q:blocked}, including an order, a sequencing run or a data access request",
     "something has waited on a core, a collaborator or a vendor since the last check-in, from {q:blocked} and last week's state",
     "{q:prediction} reports that last week's change-of-plan result happened",
-    "a control failed in {q:result}, or the member reads the result as weakening the aim's hypothesis in {q:meaning}",
-    "a planned item slipped two weeks running, or a goal's estimated completion date moved later, from {q:plan}, {q:next} and last week's state",
-    "the member could not name the aim a piece of work serves, or the result that would change the plan, in {q:plan} or {q:next}",
+    "a control failed in {q:result}, or the member reads the result as weakening the project's question in {q:meaning}",
+    "a planned task slipped two weeks running, or a date moved later in {q:dates}",
+    "the objective or a goal passed its estimated date without a new estimate, from {q:dates} and project.json",
+    "the member could not name the short-term goal a piece of work serves, or the result that would change the plan, in {q:plan} or {q:next}",
+    "a result in {q:result} or a method in {q:method} was not saved as an entry",
     "for the member as a whole, a project got no days this week in {q:days}"
   ],
-  "data_rule": "lab-weekly-report will read the project record, last week's check-in, and the project repository's figures, analysis outputs and data pointers. It will save each week's result in results/ and each new or changed method in methods/, and append any new completion date to the goal's estimates. A result derived from protected health information or controlled-access data goes to Chuck outside Claude."
+  "data_rule": "lab-weekly-report will read project.json, last week's check-in, and the project repository's figures, analysis outputs and data pointers. It will save each week's result as a results/ entry and each new or changed method as a methods/ entry, and append each moved date to the goal's estimates. A result derived from protected health information or controlled-access data goes to Chuck outside Claude."
 }

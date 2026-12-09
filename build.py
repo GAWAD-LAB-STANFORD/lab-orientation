@@ -195,7 +195,7 @@ def question_rows():
         for q in g["questions"]:
             tags = " ".join(f'<span class="rtag rtag-{k}">{esc(LABEL[k])}</span>' for k in q["informs"])
             if q.get("saves_to"):
-                tags += ' <span class="rtag rtag-save">Saved to {}/</span>'.format(esc(q["saves_to"]))
+                tags += ' <span class="rtag rtag-save">Saved to {}</span>'.format(esc(q["saves_to"]))
             cond = f' <span class="muted">Asked only if {esc(resolve(q["ask_if"]))}.</span>' if q.get("ask_if") else ""
             rows.append(f'<tr><td class="qn">{q["n"]}</td><td>{esc(resolve(q["ask"]))}{cond}</td><td>{tags}</td></tr>')
     return "\n".join(rows)

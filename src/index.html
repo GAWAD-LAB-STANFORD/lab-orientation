@@ -110,9 +110,9 @@
       </article>
       <article class="card">
         <div class="k"><span>04 · Tools</span><span class="chip chip-partial">Partial</span></div>
-        <h3>Lab marketplace</h3>
-        <p>The lab's Claude plugins live in <a href="https://github.com/GAWAD-LAB-STANFORD/gawad-lab-marketplace">gawad-lab-marketplace</a>, and a member installs the toolkit from that repository today. The SH800 flow-cytometry skills live in SH800_Flow_Pipeline, and lab-week-log is not yet in either.</p>
-        <p>The marketplace repository is private. Chuck administers the Gawad Lab organization in Claude, and he will sync the marketplace in Organization settings and mark the lab plugins Required. The plugins then reach each member in chat, in Cowork, and in Claude Code sessions signed in to that organization.</p>
+        <h3>Gawad-Lab-Co-Scientists</h3>
+        <p>The lab's Claude plugins live in a private marketplace, <a href="https://github.com/GAWAD-LAB-STANFORD/Gawad-Lab-Co-Scientists">Gawad-Lab-Co-Scientists</a>. It holds gawad-lab-toolkit, and gawad-lab-onboarding is in review. A member installs them from that repository today, with the commands in its README. The SH800 flow-cytometry skills live in SH800_Flow_Pipeline, and lab-week-log is not yet in either.</p>
+        <p>Chuck administers the Gawad Lab organization in Claude. He will sync Gawad-Lab-Co-Scientists in Organization settings and mark the lab plugins Required. The plugins then reach each member in chat, in Cowork, and in Claude Code sessions signed in to that organization.</p>
         <p class="skill">gawad-lab-toolkit 0.1.0</p>
       </article>
     </div>
@@ -135,7 +135,7 @@
       <article class="card">
         <div class="k"><span>Timeline</span><span class="chip chip-built">Built</span></div>
         <h3>Realistic dates, kept honest</h3>
-        <p>Each goal carries an estimated completion date and its basis. A changed date is added to the goal's history with the reason, and earlier dates stay. Once a member has finished goals, the setup skill compares how long they took with their first estimates and shows the date that track record implies.</p>
+        <p>Each goal carries an estimated completion date and its basis. A changed date is added to the goal's history with the reason, and earlier dates stay. The setup skill compares how long a member's finished goals took with their own first guesses, and shows the date that track record implies once three goals have finished. Before that, it shows the lab-wide figure.</p>
       </article>
       <article class="card">
         <div class="k"><span>Paper record</span><span class="chip chip-built">Built</span></div>
@@ -215,7 +215,7 @@
 {{FLAGS}}
         </ul>
         <p>It will mark every other project FYI, with Continue as its default response. It will save Chuck's response in the project's state and open next week's check-in by reading that response back to the member.</p>
-        <p>Two toolkit skills, <code>lab-schedule</code> and <code>lab-results-report</code>, ask parts of this today, and so does <code>lab-week-log</code>, which is in Chuck's Claude account and not yet in the marketplace. We will merge them into <code>lab-weekly-report</code>, which will read this question set from <code>checkin.json</code> in this repository.</p>
+        <p>Two toolkit skills, <code>lab-schedule</code> and <code>lab-results-report</code>, ask parts of this today, and so does <code>lab-week-log</code>, which is in Chuck's Claude account and not yet in Gawad-Lab-Co-Scientists. We will merge them into <code>lab-weekly-report</code>, which will read this question set from <code>checkin.json</code> in this repository.</p>
       </div>
       <div class="report-page" aria-label="Example layout of the weekly check-in report">
         <p class="mock-caption">Example layout</p>
@@ -282,10 +282,10 @@
     <div class="section-head">
       <span class="eyebrow">Build plan</span>
       <h2>Where the code will <em class="accent">go</em></h2>
-      <p>New skills go into the lab marketplace in a second plugin, gawad-lab-onboarding, beside gawad-lab-toolkit. The project template is its own repository. Lab skills find each member's projects by the repository topic gawad-lab-project. This repository holds the schematic, the check-in questions, the working rules and the files that draw them.</p>
+      <p>New skills go into the lab's plugin marketplace, Gawad-Lab-Co-Scientists, in a second plugin, gawad-lab-onboarding, beside gawad-lab-toolkit. The project template is its own repository. Lab skills find each member's projects by the repository topic gawad-lab-project. This repository holds the schematic, the check-in questions, the working rules and the files that draw them.</p>
     </div>
 <pre class="tree"><span class="b">GAWAD-LAB-STANFORD/</span>
-├── <span class="b">gawad-lab-marketplace/</span>          <span class="c"># the lab's Claude plugins</span>
+├── <span class="b">Gawad-Lab-Co-Scientists/</span>        <span class="c"># the lab's Claude plugin marketplace, private</span>
 │   └── plugins/
 │       ├── gawad-lab-toolkit/        <span class="c"># built, v0.1.0: lab-brainstorm, lab-protocol,</span>
 │       │                             <span class="c">#   lab-results-report, lab-schedule</span>
@@ -319,7 +319,7 @@
     └── docs/                         <span class="c"># the published page</span></pre>
 
     <div class="phases" style="margin-top:1.75rem">
-      <div class="phase"><h3>1 · Join</h3><p>Built: lab-orientation, lab-project-setup and the project template. Chuck syncs the marketplace into the Claude organization.</p></div>
+      <div class="phase"><h3>1 · Join</h3><p>Built: lab-orientation, lab-project-setup and the project template. Chuck syncs Gawad-Lab-Co-Scientists into the Claude organization.</p></div>
       <div class="phase"><h3>2 · Check-in</h3><p>Merge the three reporting skills into lab-weekly-report, which will read the registry and ask the check-in questions for each project.</p></div>
       <div class="phase"><h3>3 · Research</h3><p>Build lab-literature, lab-experiment-design and lab-dataset-finder.</p></div>
       <div class="phase"><h3>4 · Pipelines</h3><p>Build lab-pipelines, which will submit the lab's Sherlock pipelines and read their outputs back into R.</p></div>

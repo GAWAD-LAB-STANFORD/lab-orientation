@@ -24,7 +24,7 @@ no code yet.
 2. Run `python3 build.py`. It needs only the Python standard library.
 3. Commit `docs/index.html` with the source change and push to `main`. GitHub Pages republishes the site.
 
-The skills themselves go into the lab marketplace,
-[gawad-lab-marketplace](https://github.com/GAWAD-LAB-STANFORD/gawad-lab-marketplace).
+The skills themselves go into the lab's private plugin marketplace,
+[Gawad-Lab-Co-Scientists](https://github.com/GAWAD-LAB-STANFORD/Gawad-Lab-Co-Scientists).
 This repository is public so that GitHub Pages can serve it. Keep patient data,
 unpublished results and credentials out of it.
