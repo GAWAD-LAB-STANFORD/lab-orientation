@@ -71,7 +71,7 @@
         "gawad-lab-toolkit 0.1.0"
       ],
       "existing": "Each member installs gawad-lab-toolkit 0.1.0 from the marketplace repo.",
-      "to_build": "Make the marketplace repo private, sync it in the Claude organization's settings, and mark the lab plugins Required."
+      "to_build": "Chuck will make the marketplace repo private, sync it in the Gawad Lab organization's settings, and mark the lab plugins Required."
     }
   ],
   "weekly": [

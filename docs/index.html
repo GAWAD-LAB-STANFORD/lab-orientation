@@ -173,7 +173,7 @@
         <div class="k"><span>04 · Tools</span><span class="chip chip-partial">Partial</span></div>
         <h3>Lab marketplace</h3>
         <p>The lab's Claude plugins live in <a href="https://github.com/GAWAD-LAB-STANFORD/gawad-lab-marketplace">gawad-lab-marketplace</a>, and a member installs the toolkit from that repository today. The SH800 flow-cytometry skills live in SH800_Flow_Pipeline, and lab-week-log is not yet in either.</p>
-        <p>An Owner of the lab's Claude Team or Enterprise organization will make the marketplace repository private, sync it in Organization settings, and mark the lab plugins Required. The plugins then reach each member in chat, in Cowork, and in Claude Code sessions signed in to that organization.</p>
+        <p>Chuck administers the Gawad Lab organization in Claude. He will make the marketplace repository private, sync it in Organization settings, and mark the lab plugins Required. The plugins then reach each member in chat, in Cowork, and in Claude Code sessions signed in to that organization.</p>
         <p class="skill">gawad-lab-toolkit 0.1.0</p>
       </article>
     </div>
@@ -318,7 +318,7 @@
 <tr><td><strong>01</strong> Meet the lab</td><td><span class="chip chip-planned">Planned</span></td><td>None</td><td>lab-orientation will walk a new member through the lab site, the GitHub organization and the working rules.</td></tr>
 <tr><td><strong>02</strong> Join the lab spaces</td><td><span class="chip chip-human">Chuck</span></td><td>Done by hand</td><td>lab-orientation will include a checklist that confirms each account works.</td></tr>
 <tr><td><strong>03</strong> Set up each project</td><td><span class="chip chip-planned">Planned</span></td><td>None</td><td>lab-project-setup will create a repo from the lab template, a shared classic Claude Project and a registry entry, once per project.</td></tr>
-<tr><td><strong>04</strong> Lab marketplace</td><td><span class="chip chip-partial">Partial</span></td><td>Each member installs gawad-lab-toolkit 0.1.0 from the marketplace repo.</td><td>Make the marketplace repo private, sync it in the Claude organization&#x27;s settings, and mark the lab plugins Required.</td></tr>
+<tr><td><strong>04</strong> Lab marketplace</td><td><span class="chip chip-partial">Partial</span></td><td>Each member installs gawad-lab-toolkit 0.1.0 from the marketplace repo.</td><td>Chuck will make the marketplace repo private, sync it in the Gawad Lab organization&#x27;s settings, and mark the lab plugins Required.</td></tr>
 <tr><td><strong>05</strong> Read the field</td><td><span class="chip chip-partial">Partial</span></td><td>lab-brainstorm searches the literature for the background of a proposal</td><td>lab-literature will keep reading notes for each project and add to them each week.</td></tr>
 <tr><td><strong>06</strong> Design experiments</td><td><span class="chip chip-partial">Partial</span></td><td>lab-brainstorm (hypothesis, aims), lab-protocol (procedure, QC), lab-schedule (checks controls and lead times)</td><td>lab-experiment-design will write one design per experiment, with controls and a sample-size calculation.</td></tr>
 <tr><td><strong>07</strong> Find public data</td><td><span class="chip chip-planned">Planned</span></td><td>The Claude Science plugins reach GEO, ArrayExpress, MGnify, cBioPortal and gnomAD once installed. No lab skill covers dataset search.</td><td>lab-dataset-finder will search by access tier and record each accession in the project&#x27;s data folder. For dbGaP data, Chuck submits the access request and lists the member on it.</td></tr>
@@ -347,7 +347,6 @@
       <li><strong>Draw figures in R</strong> from the data files, and open and check each figure before it goes in a report.</li>
       <li><strong>Tune on a few samples first.</strong> Settle a pipeline on hard cases plus a negative control, then run the full cohort once.</li>
       <li><strong>A scientist signs off.</strong> A scientist checks each agent result before it is used at the bench, in a paper or in a clinical report.</li>
-      <li><strong>Put Stanford data only in Stanford's Claude workspace.</strong> Stanford approves Claude for Stanford data only in its UIT-managed Claude for Education workspace, signed in through Stanford SSO. There, Claude Chat, Claude Code and Cowork are approved for low-, moderate- and high-risk data. Stanford classifies unpublished research data as low or moderate risk, at the data owner's discretion.</li>
       <li><strong>Keep patient data out of prompts.</strong> Protected health information goes only through the Stanford AI API Gateway. NIH notice NOT-OD-25-081 states that putting controlled-access data into public generative AI tools through prompts violates the Data Use Certification. Agents work from accession numbers, study metadata and de-identified summaries.</li>
     </ol>
   </div>
