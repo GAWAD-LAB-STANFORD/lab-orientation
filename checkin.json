@@ -44,6 +44,16 @@
       "scope": "project",
       "questions": [
         {
+          "key": "response",
+          "ask": "Chuck responded to last week's check-in. What happened with his response: the change he asked for, what he unblocked, the meeting, or the days he set?",
+          "ask_if": "Chuck responded to last week's check-in",
+          "informs": [
+            "continue",
+            "change",
+            "stop"
+          ]
+        },
+        {
           "key": "plan",
           "ask": "Which planned tasks got done, which slipped and which were dropped? For each slip, give the reason and the new date. What did you work on that was not in the plan, and which short-term goal did it serve?",
           "ask_if": "last week's check-in exists",
@@ -119,7 +129,7 @@
       "questions": [
         {
           "key": "dates",
-          "ask": "For the long-term objective and each open short-term goal, does the estimated completion date in project.json still hold? For each date that moved, give the new date and the reason. Is any goal done or dropped? For a done goal, name the results/ entry that meets its done-when. If no short-term goal is left open, what is the next one, with its done-when and its date?",
+          "ask": "For the long-term objective and each open short-term goal, does the estimated completion date in project.json still hold? For each date that moved, give the new date and the reason. Is any goal done or dropped, and is the long-term objective met? For anything done, name the results/ entry that meets its done-when. If no short-term goal is left open, what is the next one, with its done-when and its date?",
           "informs": [
             "continue",
             "change",
@@ -167,6 +177,10 @@
   ],
   "response_needed_when": [
     {
+      "id": "response_not_done",
+      "text": "Chuck's last response was not carried out, from {q:response}"
+    },
+    {
       "id": "asks_chuck",
       "text": "the member asks for a decision, a read of a draft or a conversation in {q:ask}"
     },
@@ -205,6 +219,10 @@
     {
       "id": "no_days",
       "text": "for the member as a whole, a project got no days this week in {q:days}"
+    },
+    {
+      "id": "no_plan",
+      "text": "no task is planned for next week in {q:next}"
     }
   ],
   "data_rule": "lab-weekly-report will read project.json, last week's check-in, and the project repository's figures, analysis outputs and data pointers. It will save each week's result as a results/ entry and each new or changed method as a methods/ entry, and append each moved date to the goal's estimates. A result derived from protected health information or controlled-access data goes to Chuck outside Claude."

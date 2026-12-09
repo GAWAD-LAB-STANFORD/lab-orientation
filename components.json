@@ -155,19 +155,18 @@
       "stage": "Weekly check-in",
       "tag": "CHECK-IN",
       "who": "agent",
-      "status": "partial",
+      "status": "built",
       "title": "Weekly check-in",
       "lines": [
-        "Will ask each member, for each project,",
-        "what Chuck needs to respond."
+        "Asks each member, for each",
+        "project, what Chuck needs to",
+        "respond. One report for Chuck."
       ],
       "skills": [
-        "lab-schedule, lab-week-log,",
-        "lab-results-report",
-        "+ lab-weekly-report"
+        "lab-weekly-report"
       ],
-      "existing": "lab-schedule and lab-results-report in the toolkit, and lab-week-log in Chuck's account, each ask part of the check-in, one project per run. lab-schedule draws its figures in Python.",
-      "to_build": "lab-weekly-report will ask the {{N_QUESTIONS}} check-in questions for every project in the registry and write one check-in per member, with figures drawn in R."
+      "existing": "lab-weekly-report in gawad-lab-onboarding 0.2.0 asks the {{N_QUESTIONS}} check-in questions for every active project a member owns, marks the projects that need Chuck's response, and builds one report for Chuck.",
+      "to_build": "Reach every seat through organization sync."
     },
     {
       "id": "10",
@@ -181,27 +180,29 @@
         "stop, plus unblock or meet,",
         "and shift time across projects"
       ],
-      "skills": [],
-      "existing": "Done by Chuck",
-      "to_build": "lab-weekly-report will record each response in the project's state."
+      "skills": [
+        "lab-checkin-response"
+      ],
+      "existing": "Chuck responds. lab-checkin-response lists the check-ins that need him and records each response in the project's repository.",
+      "to_build": "None. This step stays with Chuck."
     },
     {
       "id": "11",
       "stage": "Next-week plan",
       "tag": "PLAN",
       "who": "agent",
-      "status": "partial",
+      "status": "built",
       "title": "Plan next week",
       "lines": [
-        "Goals and tasks for each project,",
-        "and the result that would change",
-        "them, starting from Chuck's response"
+        "Tasks for each project and the",
+        "result that would change them,",
+        "starting from Chuck's response"
       ],
       "skills": [
-        "lab-schedule, lab-week-log"
+        "lab-weekly-report"
       ],
-      "existing": "lab-schedule (goals, milestones, tasks), one project per run. lab-week-log (day-by-day plan) is in Chuck's account and not yet in Gawad-Lab-Co-Scientists.",
-      "to_build": "lab-weekly-report will open next week's check-in by reading Chuck's response back."
+      "existing": "lab-weekly-report records next week's tasks and the result that would change them, and opens the next check-in with Chuck's response.",
+      "to_build": "Reach every seat through organization sync."
     }
   ],
   "registry": {
@@ -220,8 +221,8 @@
     "skills": [
       "gawad-lab-project"
     ],
-    "existing": "lab-project-template, a private template repository, and the gawad-lab-project topic.",
-    "to_build": "Weekly entries in methods/ and results/ written by lab-weekly-report."
+    "existing": "lab-project-template and the gawad-lab-project topic. lab-weekly-report appends moved dates and saves the week's results and methods as entries.",
+    "to_build": "lab-paper-assembly will read the methods/ and results/ entries."
   },
   "paper": {
     "id": "12",

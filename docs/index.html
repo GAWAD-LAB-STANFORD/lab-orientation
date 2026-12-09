@@ -103,9 +103,9 @@
 <path class="fb" d="M588 436 H620"/>
 <path class="fb" d="M890 436 H922"/>
 <path class="fb" d="M1061 534 V586"/>
-<g><rect class="box agent" x="824" y="594" width="368" height="196" rx="14"/><text class="k" x="844" y="624">09 · CHECK-IN</text><rect class="c-partial" x="1098" y="608" width="78" height="22" rx="11"/><text class="chip c-partial-t" x="1137.0" y="623" text-anchor="middle">PARTIAL</text><text class="h" x="844" y="654">Weekly check-in</text><text class="t" x="844" y="682">Will ask each member, for each project,</text><text class="t" x="844" y="703">what Chuck needs to respond.</text><text class="sk" x="844" y="736">lab-schedule, lab-week-log,</text><text class="sk" x="844" y="754">lab-results-report</text><text class="sk" x="844" y="772">+ lab-weekly-report</text></g>
-<g><rect class="box human" x="424" y="594" width="360" height="196" rx="14"/><text class="k kh" x="444" y="624">10 · RESPONSE · CHUCK</text><text class="h" x="444" y="654">Chuck responds</text><text class="t" x="444" y="682">Continue, change course or</text><text class="t" x="444" y="703">stop, plus unblock or meet,</text><text class="t" x="444" y="724">and shift time across projects</text></g>
-<g><rect class="box agent" x="24" y="594" width="360" height="196" rx="14"/><text class="k" x="44" y="624">11 · PLAN</text><rect class="c-partial" x="290" y="608" width="78" height="22" rx="11"/><text class="chip c-partial-t" x="329.0" y="623" text-anchor="middle">PARTIAL</text><text class="h" x="44" y="654">Plan next week</text><text class="t" x="44" y="682">Goals and tasks for each project,</text><text class="t" x="44" y="703">and the result that would change</text><text class="t" x="44" y="724">them, starting from Chuck&#x27;s response</text><text class="sk" x="44" y="772">lab-schedule, lab-week-log</text></g>
+<g><rect class="box agent" x="824" y="594" width="368" height="196" rx="14"/><text class="k" x="844" y="624">09 · CHECK-IN</text><rect class="c-built" x="1114" y="608" width="62" height="22" rx="11"/><text class="chip c-built-t" x="1145.0" y="623" text-anchor="middle">BUILT</text><text class="h" x="844" y="654">Weekly check-in</text><text class="t" x="844" y="682">Asks each member, for each</text><text class="t" x="844" y="703">project, what Chuck needs to</text><text class="t" x="844" y="724">respond. One report for Chuck.</text><text class="sk" x="844" y="772">lab-weekly-report</text></g>
+<g><rect class="box human" x="424" y="594" width="360" height="196" rx="14"/><text class="k kh" x="444" y="624">10 · RESPONSE · CHUCK</text><text class="h" x="444" y="654">Chuck responds</text><text class="t" x="444" y="682">Continue, change course or</text><text class="t" x="444" y="703">stop, plus unblock or meet,</text><text class="t" x="444" y="724">and shift time across projects</text><text class="sk" x="444" y="772">lab-checkin-response</text></g>
+<g><rect class="box agent" x="24" y="594" width="360" height="196" rx="14"/><text class="k" x="44" y="624">11 · PLAN</text><rect class="c-built" x="306" y="608" width="62" height="22" rx="11"/><text class="chip c-built-t" x="337.0" y="623" text-anchor="middle">BUILT</text><text class="h" x="44" y="654">Plan next week</text><text class="t" x="44" y="682">Tasks for each project and the</text><text class="t" x="44" y="703">result that would change them,</text><text class="t" x="44" y="724">starting from Chuck&#x27;s response</text><text class="sk" x="44" y="772">lab-weekly-report</text></g>
 <path class="fa" d="M824 692 H792"/>
 <path class="fa" d="M424 692 H392"/>
 <path class="fb" d="M159 594 V542"/>
@@ -257,7 +257,7 @@
     <div class="section-head">
       <span class="eyebrow">The weekly check-in</span>
       <h2>Ask for what Chuck needs to <em class="accent">respond</em></h2>
-      <p>For each project Chuck chooses Continue, Change course or Stop, and adds Unblock or Meet when the project needs either. Shift time applies to a member's projects as a whole. The check-in covers the ten questions below, nine for each project and one for the member as a whole. The third column names the responses each question informs. <span class="chip chip-planned">Draft for Chuck to set</span></p>
+      <p>For each project Chuck chooses Continue, Change course or Stop, and adds Unblock or Meet when the project needs either. Shift time applies to a member's projects as a whole. The check-in covers the eleven questions below, ten for each project and one for the member as a whole. The third column names the responses each question informs. <span class="chip chip-planned">Draft for Chuck to set</span></p>
     </div>
 
     <div class="resp-grid">
@@ -270,27 +270,28 @@
     </div>
 
     <h3 style="margin-top:2.25rem">The questions</h3>
-    <p class="muted" style="max-width:80ch">lab-weekly-report will fill what it can from the registry, last week's check-in and the project repository, then ask for what is missing, two to four questions at a time. It will report any answer the member cannot give as missing. lab-weekly-report will read project.json, last week&#x27;s check-in, and the project repository&#x27;s figures, analysis outputs and data pointers. It will save each week&#x27;s result as a results/ entry and each new or changed method as a methods/ entry, and append each moved date to the goal&#x27;s estimates. A result derived from protected health information or controlled-access data goes to Chuck outside Claude.</p>
+    <p class="muted" style="max-width:80ch">lab-weekly-report fills what it can from each project's record, last week's check-in and the repository, then asks for what is missing, two to four questions at a time. An answer the member cannot give is reported as missing. lab-weekly-report will read project.json, last week&#x27;s check-in, and the project repository&#x27;s figures, analysis outputs and data pointers. It will save each week&#x27;s result as a results/ entry and each new or changed method as a methods/ entry, and append each moved date to the goal&#x27;s estimates. A result derived from protected health information or controlled-access data goes to Chuck outside Claude.</p>
     <div class="table-wrap">
       <table class="qtable">
         <thead><tr><th>#</th><th>The skill asks</th><th>Lets Chuck decide</th></tr></thead>
         <tbody>
 <tr class="grp"><td colspan="3">Last week <span class="muted">· asked for each project</span></td></tr>
-<tr><td class="qn">1</td><td>Which planned tasks got done, which slipped and which were dropped? For each slip, give the reason and the new date. What did you work on that was not in the plan, and which short-term goal did it serve? <span class="muted">Asked only if last week&#x27;s check-in exists.</span></td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span></td></tr>
-<tr><td class="qn">2</td><td>Last week you named the result that would change your plan. Did it happen? <span class="muted">Asked only if last week&#x27;s check-in named one.</span></td><td><span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span></td></tr>
+<tr><td class="qn">1</td><td>Chuck responded to last week&#x27;s check-in. What happened with his response: the change he asked for, what he unblocked, the meeting, or the days he set? <span class="muted">Asked only if Chuck responded to last week&#x27;s check-in.</span></td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span></td></tr>
+<tr><td class="qn">2</td><td>Which planned tasks got done, which slipped and which were dropped? For each slip, give the reason and the new date. What did you work on that was not in the plan, and which short-term goal did it serve? <span class="muted">Asked only if last week&#x27;s check-in exists.</span></td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span></td></tr>
+<tr><td class="qn">3</td><td>Last week you named the result that would change your plan. Did it happen? <span class="muted">Asked only if last week&#x27;s check-in named one.</span></td><td><span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span></td></tr>
 <tr class="grp"><td colspan="3">This week&#x27;s result <span class="muted">· asked for each project</span></td></tr>
-<tr><td class="qn">3</td><td>What is the headline result? Give the figure, n as patients and as cells, how the positive and negative controls behaved, the statistical test with the effect size, its confidence interval and the p value, and the file or command each number came from. If there is no new result, say so.</td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-save">Saved to results/</span></td></tr>
-<tr><td class="qn">4</td><td>Is the result solid, suggestive, or in need of a repeat? What does it mean for the short-term goal it serves and for the project&#x27;s question, and what would a skeptic say? <span class="muted">Asked only if question 3 reports a result.</span></td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-meet">Meet</span></td></tr>
+<tr><td class="qn">4</td><td>What is the headline result? Give the figure, n as patients and as cells, how the positive and negative controls behaved, the statistical test with the effect size, its confidence interval and the p value, and the file or command each number came from. If there is no new result, say so.</td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-save">Saved to results/</span></td></tr>
+<tr><td class="qn">5</td><td>Is the result solid, suggestive, or in need of a repeat? What does it mean for the short-term goal it serves and for the project&#x27;s question, and what would a skeptic say? <span class="muted">Asked only if question 4 reports a result.</span></td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-meet">Meet</span></td></tr>
 <tr class="grp"><td colspan="3">What you need <span class="muted">· asked for each project</span></td></tr>
-<tr><td class="qn">5</td><td>Is there a decision for Chuck, a draft for him to read, or something to talk through? Give the options, your recommendation and the date you need an answer by.</td><td><span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-unblock">Unblock</span> <span class="rtag rtag-meet">Meet</span></td></tr>
-<tr><td class="qn">6</td><td>What is blocked, waiting, or must be ordered or booked now for a later step? Include data access requests. For each item, give who it waits on, the date, the cost of any order and the step it holds up.</td><td><span class="rtag rtag-unblock">Unblock</span></td></tr>
+<tr><td class="qn">6</td><td>Is there a decision for Chuck, a draft for him to read, or something to talk through? Give the options, your recommendation and the date you need an answer by.</td><td><span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-unblock">Unblock</span> <span class="rtag rtag-meet">Meet</span></td></tr>
+<tr><td class="qn">7</td><td>What is blocked, waiting, or must be ordered or booked now for a later step? Include data access requests. For each item, give who it waits on, the date, the cost of any order and the step it holds up.</td><td><span class="rtag rtag-unblock">Unblock</span></td></tr>
 <tr class="grp"><td colspan="3">Next week <span class="muted">· asked for each project</span></td></tr>
-<tr><td class="qn">7</td><td>For the long-term objective and each open short-term goal, does the estimated completion date in project.json still hold? For each date that moved, give the new date and the reason. Is any goal done or dropped? For a done goal, name the results/ entry that meets its done-when. If no short-term goal is left open, what is the next one, with its done-when and its date?</td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-rebalance">Shift time</span> <span class="rtag rtag-save">Saved to project.json</span></td></tr>
-<tr><td class="qn">8</td><td>What are next week&#x27;s one to three tasks, and which short-term goal does each serve? What result would tell you to stop or change course?</td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span></td></tr>
+<tr><td class="qn">8</td><td>For the long-term objective and each open short-term goal, does the estimated completion date in project.json still hold? For each date that moved, give the new date and the reason. Is any goal done or dropped, and is the long-term objective met? For anything done, name the results/ entry that meets its done-when. If no short-term goal is left open, what is the next one, with its done-when and its date?</td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-rebalance">Shift time</span> <span class="rtag rtag-save">Saved to project.json</span></td></tr>
+<tr><td class="qn">9</td><td>What are next week&#x27;s one to three tasks, and which short-term goal does each serve? What result would tell you to stop or change course?</td><td><span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span></td></tr>
 <tr class="grp"><td colspan="3">For the paper record <span class="muted">· asked for each project</span></td></tr>
-<tr><td class="qn">9</td><td>Did a method run for the first time or change this week? For each, give the protocol or script with its version or commit, the reagents with catalog and lot numbers, the software versions and reference build, the parameters that change the result, and the samples as patients and as cells.</td><td> <span class="rtag rtag-save">Saved to methods/</span></td></tr>
+<tr><td class="qn">10</td><td>Did a method run for the first time or change this week? For each, give the protocol or script with its version or commit, the reagents with catalog and lot numbers, the software versions and reference build, the parameters that change the result, and the samples as patients and as cells.</td><td> <span class="rtag rtag-save">Saved to methods/</span></td></tr>
 <tr class="grp"><td colspan="3">Across your projects <span class="muted">· asked once per member</span></td></tr>
-<tr><td class="qn">10</td><td>How many days went to each of your projects this week, and how many were lost to waiting or failed runs? How many days do you have next week, and how will you split them?</td><td><span class="rtag rtag-rebalance">Shift time</span></td></tr>
+<tr><td class="qn">11</td><td>How many days went to each of your projects this week, and how many were lost to waiting or failed runs? How many days do you have next week, and how will you split them?</td><td><span class="rtag rtag-rebalance">Shift time</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -298,28 +299,30 @@
     <div class="report" style="margin-top:2.5rem">
       <div>
         <h3>When a project needs a response</h3>
-        <p>The skill will mark a project <span class="rtag rtag-flag">Response needed</span> when</p>
+        <p>lab-weekly-report marks a project <span class="rtag rtag-flag">Response needed</span> when</p>
         <ul class="flags">
-<li>the member asks for a decision, a read of a draft or a conversation in question 5</li>
-<li>something waits on Chuck in question 6, including an order, a sequencing run or a data access request</li>
-<li>something has waited on a core, a collaborator or a vendor since the last check-in, from question 6 and last week&#x27;s state</li>
-<li>question 2 reports that last week&#x27;s change-of-plan result happened</li>
-<li>a control failed in question 3, or the member reads the result as weakening the project&#x27;s question in question 4</li>
-<li>a planned task slipped two weeks running, or a date moved later in question 7</li>
-<li>the objective or a goal passed its estimated date without a new estimate, from question 7 and project.json</li>
-<li>the member could not name the short-term goal a piece of work serves, or the result that would change the plan, in question 1 or question 8</li>
-<li>a result in question 3 or a method in question 9 was not saved as an entry</li>
-<li>for the member as a whole, a project got no days this week in question 10</li>
+<li>Chuck&#x27;s last response was not carried out, from question 1</li>
+<li>the member asks for a decision, a read of a draft or a conversation in question 6</li>
+<li>something waits on Chuck in question 7, including an order, a sequencing run or a data access request</li>
+<li>something has waited on a core, a collaborator or a vendor since the last check-in, from question 7 and last week&#x27;s state</li>
+<li>question 3 reports that last week&#x27;s change-of-plan result happened</li>
+<li>a control failed in question 4, or the member reads the result as weakening the project&#x27;s question in question 5</li>
+<li>a planned task slipped two weeks running, or a date moved later in question 8</li>
+<li>the objective or a goal passed its estimated date without a new estimate, from question 8 and project.json</li>
+<li>the member could not name the short-term goal a piece of work serves, or the result that would change the plan, in question 2 or question 9</li>
+<li>a result in question 4 or a method in question 10 was not saved as an entry</li>
+<li>for the member as a whole, a project got no days this week in question 11</li>
+<li>no task is planned for next week in question 9</li>
         </ul>
-        <p>It will mark every other project FYI, with Continue as its default response. It will save Chuck's response in the project's state and open next week's check-in by reading that response back to the member.</p>
-        <p>Two toolkit skills, <code>lab-schedule</code> and <code>lab-results-report</code>, ask parts of this today, and so does <code>lab-week-log</code>, which is in Chuck's Claude account and not yet in Gawad-Lab-Co-Scientists. We will merge them into <code>lab-weekly-report</code>, which will read this question set from <code>checkin.json</code> in this repository.</p>
+        <p>Every other project is marked FYI, with Continue as its default response. Chuck records his responses with lab-checkin-response, and the member's next check-in opens by reading the response back.</p>
+        <p>lab-weekly-report and lab-checkin-response are in gawad-lab-onboarding 0.2.0. lab-weekly-report reads this question set from <code>checkin.json</code> in this repository, so the page and the skill ask the same questions. For the weekly check-in it takes the place of lab-schedule and lab-week-log.</p>
       </div>
       <div class="report-page" aria-label="Example layout of the weekly check-in report">
         <p class="mock-caption">Example layout</p>
         <div class="meta">
           <b>Member</b><span>Name, role</span>
           <b>Week of</b><span>date</span>
-          <b>Days per project</b><span>A: n · B: n, from question 10</span>
+          <b>Days per project</b><span>A: n · B: n, from question 11</span>
           <b>Chuck</b><span><span class="rtag rtag-rebalance">Shift time</span> across projects</span>
         </div>
         <div class="proj">
@@ -362,10 +365,10 @@
 <tr><td><strong>06</strong> Design experiments</td><td><span class="chip chip-partial">Partial</span></td><td>lab-brainstorm (hypothesis, aims), lab-protocol (procedure, QC), lab-schedule (checks controls and lead times)</td><td>lab-experiment-design will write one design per experiment, with controls and a sample-size calculation.</td></tr>
 <tr><td><strong>07</strong> Find public data</td><td><span class="chip chip-planned">Planned</span></td><td>The Claude Science plugins reach GEO, ArrayExpress, MGnify, cBioPortal and gnomAD once installed. No lab skill covers dataset search.</td><td>lab-dataset-finder will search by access tier and record each accession in the project&#x27;s data folder. For dbGaP data, Chuck submits the access request and lists the member on it.</td></tr>
 <tr><td><strong>08</strong> Analyze and graph</td><td><span class="chip chip-partial">Partial</span></td><td>lab-week-log writes and runs R figures, and the SH800 skills cover flow cytometry. Neither is in Gawad-Lab-Co-Scientists yet.</td><td>lab-pipelines will submit the lab&#x27;s Sherlock pipelines and read their outputs back into R.</td></tr>
-<tr><td><strong>09</strong> Weekly check-in</td><td><span class="chip chip-partial">Partial</span></td><td>lab-schedule and lab-results-report in the toolkit, and lab-week-log in Chuck&#x27;s account, each ask part of the check-in, one project per run. lab-schedule draws its figures in Python.</td><td>lab-weekly-report will ask the ten check-in questions for every project in the registry and write one check-in per member, with figures drawn in R.</td></tr>
-<tr><td><strong>10</strong> Chuck responds</td><td><span class="chip chip-human">Chuck</span></td><td>Done by Chuck</td><td>lab-weekly-report will record each response in the project&#x27;s state.</td></tr>
-<tr><td><strong>11</strong> Plan next week</td><td><span class="chip chip-partial">Partial</span></td><td>lab-schedule (goals, milestones, tasks), one project per run. lab-week-log (day-by-day plan) is in Chuck&#x27;s account and not yet in Gawad-Lab-Co-Scientists.</td><td>lab-weekly-report will open next week&#x27;s check-in by reading Chuck&#x27;s response back.</td></tr>
-<tr><td><strong>R</strong> Project record</td><td><span class="chip chip-built">Built</span></td><td>lab-project-template, a private template repository, and the gawad-lab-project topic.</td><td>Weekly entries in methods/ and results/ written by lab-weekly-report.</td></tr>
+<tr><td><strong>09</strong> Weekly check-in</td><td><span class="chip chip-built">Built</span></td><td>lab-weekly-report in gawad-lab-onboarding 0.2.0 asks the eleven check-in questions for every active project a member owns, marks the projects that need Chuck&#x27;s response, and builds one report for Chuck.</td><td>Reach every seat through organization sync.</td></tr>
+<tr><td><strong>10</strong> Chuck responds</td><td><span class="chip chip-human">Chuck</span></td><td>Chuck responds. lab-checkin-response lists the check-ins that need him and records each response in the project&#x27;s repository.</td><td>None. This step stays with Chuck.</td></tr>
+<tr><td><strong>11</strong> Plan next week</td><td><span class="chip chip-built">Built</span></td><td>lab-weekly-report records next week&#x27;s tasks and the result that would change them, and opens the next check-in with Chuck&#x27;s response.</td><td>Reach every seat through organization sync.</td></tr>
+<tr><td><strong>R</strong> Project record</td><td><span class="chip chip-built">Built</span></td><td>lab-project-template and the gawad-lab-project topic. lab-weekly-report appends moved dates and saves the week&#x27;s results and methods as entries.</td><td>lab-paper-assembly will read the methods/ and results/ entries.</td></tr>
 <tr><td><strong>12</strong> Write the paper</td><td><span class="chip chip-planned">Planned</span></td><td>Chuck&#x27;s discovery-paper and methods-paper writing skills, which are in his Claude account and not in Gawad-Lab-Co-Scientists.</td><td>lab-paper-assembly will draft a paper&#x27;s Methods and Results from the dated entries in methods/ and results/.</td></tr>
         </tbody>
       </table>
@@ -404,7 +407,7 @@
 │   └── plugins/
 │       ├── gawad-lab-toolkit/        <span class="c"># built, v0.1.0: lab-brainstorm, lab-protocol,</span>
 │       │                             <span class="c">#   lab-results-report, lab-schedule</span>
-│       └── <span class="b">gawad-lab-onboarding/</span>     <span class="c"># built, v0.1.0</span>
+│       └── <span class="b">gawad-lab-onboarding/</span>     <span class="c"># built, v0.2.0</span>
 │           └── skills/
 │               ├── <span class="b">lab-orientation/</span>        <span class="c"># steps 01 and 02</span>
 │               ├── <span class="b">lab-project-setup/</span>      <span class="c"># step 03, goals, dates and the repository</span>
@@ -412,7 +415,8 @@
 │               ├── <span class="p">lab-experiment-design/</span>  <span class="c"># step 06</span>
 │               ├── <span class="p">lab-dataset-finder/</span>     <span class="c"># step 07</span>
 │               ├── <span class="p">lab-pipelines/</span>          <span class="c"># step 08, submits the Sherlock pipelines</span>
-│               ├── <span class="p">lab-weekly-report/</span>       <span class="c"># steps 09 to 11, one check-in per member</span>
+│               ├── <span class="b">lab-weekly-report/</span>       <span class="c"># steps 09 and 11, one check-in per member</span>
+│               ├── <span class="b">lab-checkin-response/</span>    <span class="c"># step 10, Chuck's responses</span>
 │               └── <span class="p">lab-paper-assembly/</span>      <span class="c"># Methods and Results drafts from the entries</span>
 ├── <span class="b">lab-project-template/</span>           <span class="c"># built, private: copied once per project by step 03</span>
 │   ├── project.json                  <span class="c"># question, objective, goals, dated estimates, data pointers</span>
@@ -435,7 +439,7 @@
 
     <div class="phases" style="margin-top:1.75rem">
       <div class="phase"><h3>1 · Join</h3><p>Built: lab-orientation, lab-project-setup and the project template. Chuck syncs Gawad-Lab-Co-Scientists into the Claude organization.</p></div>
-      <div class="phase"><h3>2 · Check-in</h3><p>Merge the three reporting skills into lab-weekly-report, which will read the registry and ask the check-in questions for each project.</p></div>
+      <div class="phase"><h3>2 · Check-in</h3><p>Built: lab-weekly-report, which asks the check-in questions for every active project, and lab-checkin-response, which records Chuck's responses.</p></div>
       <div class="phase"><h3>3 · Research</h3><p>Build lab-literature, lab-experiment-design and lab-dataset-finder.</p></div>
       <div class="phase"><h3>4 · Pipelines</h3><p>Build lab-pipelines, which will submit the lab's Sherlock pipelines and read their outputs back into R.</p></div>
       <div class="phase"><h3>5 · Paper</h3><p>Build lab-paper-assembly, which will draft a paper's Methods and Results from the dated entries in methods/ and results/.</p></div>
