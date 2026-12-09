@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Build the Gawad Lab orientation site.
+
+    python3 build.py        # writes docs/index.html
+
+The schematic and the skill-map table are both drawn from components.json, so a
+step's status is set in one place. src/index.html holds the page text, with
+{{SCHEMATIC}} and {{SKILL_ROWS}} where the generated parts go. GitHub Pages
+serves docs/ from the main branch.
+"""
+import html, json, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DATA = json.loads((ROOT / "components.json").read_text())
+
+def esc(s): return html.escape(str(s), quote=True)
+
+CHIP = {  # label, rect class, width in px (fits the 11px label)
+    "built":   ("BUILT",   "c-built",   62),
+    "partial": ("PARTIAL", "c-partial", 78),
+    "planned": ("PLANNED", "c-planned", 84),
+}
+
+# Layout constants for the drawing (pixels in the SVG viewBox, not data).
+H = 196                      # box height
+W = 262                      # box width in the four-across rows
+XS = [24, 326, 628, 930]     # left edges of the four columns
+Y1 = 56                      # week-one row
+Y2 = Y1 + H + 86             # weekly top row
+Y3 = Y2 + H + 60             # weekly bottom row
+YR = Y3 + H + 46             # registry bar
+RH = 96                      # registry bar height
+VB_H = YR + RH + 16          # viewBox height
+
+def chip(status, right, y):
+    label, ccls, cw = CHIP[status]
+    cx = right - 16 - cw
+    return (f'<rect class="{ccls}" x="{cx}" y="{y+14}" width="{cw}" height="22" rx="11"/>'
+            f'<text class="chip {ccls}-t" x="{cx + cw/2}" y="{y+29}" text-anchor="middle">{label}</text>')
+
+def box(c, x, y, w, h=H):
+    person = c["who"] == "person"
+    cls = "box " + ("human" if person else "agent") + (" planned" if c["status"] == "planned" else "")
+    out = [f'<g><rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="14"/>']
+    kicker = f'{c["id"]} · {c["tag"]}' + (" · CHUCK" if person else "")
+    out.append(f'<text class="k{" kh" if person else ""}" x="{x+20}" y="{y+30}">{esc(kicker)}</text>')
+    if c["status"] in CHIP:
+        out.append(chip(c["status"], x + w, y))
+    out.append(f'<text class="h" x="{x+20}" y="{y+60}">{esc(c["title"])}</text>')
+    for i, line in enumerate(c["lines"]):
+        out.append(f'<text class="t" x="{x+20}" y="{y+88+21*i}">{esc(line)}</text>')
+    n = len(c["skills"])
+    for i, s in enumerate(c["skills"]):
+        cl = "sk muted" if s.startswith("added by") else "sk"
+        out.append(f'<text class="{cl}" x="{x+20}" y="{y+h-18-18*(n-1-i)}">{esc(s)}</text>')
+    out.append("</g>")
+    return "".join(out)
+
+def schematic():
+    W1, W7 = DATA["week_one"], {c["id"]: c for c in DATA["weekly"]}
+    mid = lambda y: y + H // 2
+    s = [f'<svg viewBox="0 0 1216 {VB_H}" role="img" aria-labelledby="sch-title sch-desc" xmlns="http://www.w3.org/2000/svg">',
+         '<title id="sch-title">Gawad Lab onboarding and weekly research cycle</title>',
+         '<desc id="sch-desc">Week one: meet the lab, join the lab spaces, set up each project, receive the lab marketplace. '
+         'Then every week, for each project: read the field, design experiments, find public data, analyze and graph, '
+         'weekly report to Chuck, Chuck reads and decides, plan next week, and back to reading. A project registry under the '
+         'cycle lets every step run once per project.</desc>',
+         """<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4D7A8E"/></marker>
+  <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F6A30C"/></marker>
+</defs>
+<style>
+  .box{stroke-width:1.6}
+  .agent{fill:#E8F0F3;stroke:#4D7A8E}
+  .human{fill:#FFF4DF;stroke:#F6A30C}
+  .planned{fill:#F7FAFB;stroke-dasharray:7 5}
+  .k{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;fill:#2F5D70}
+  .kh{fill:#8C1515}
+  .h{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:19px;fill:#17212B}
+  .t{font-family:Inter,system-ui,sans-serif;font-size:14.5px;fill:#3A4652}
+  .sk{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;fill:#2F5D70}
+  .muted{fill:#64707C;font-family:Inter,system-ui,sans-serif;font-style:italic}
+  .chip{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em}
+  .c-built{fill:#2F5D70} .c-built-t{fill:#fff}
+  .c-partial{fill:#fff;stroke:#2F5D70;stroke-width:1.5} .c-partial-t{fill:#2F5D70}
+  .c-planned{fill:#fff;stroke:#9AA5AF;stroke-width:1.5;stroke-dasharray:4 3} .c-planned-t{fill:#64707C}
+  .lab{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;fill:#8C1515}
+  .note{font-family:Inter,system-ui,sans-serif;font-size:13px;fill:#64707C}
+  .fb{fill:none;stroke:#4D7A8E;stroke-width:2.5;marker-end:url(#ab)}
+  .fa{fill:none;stroke:#F6A30C;stroke-width:2.5;marker-end:url(#aa)}
+  .dot{fill:none;stroke:#9AA5AF;stroke-width:1.6;stroke-dasharray:3 4}
+</style>"""]
+    right_mid = XS[3] + W // 2
+    left_mid = XS[0] + W // 2 + 4
+    # Week one row
+    s.append(f'<text class="lab" x="24" y="{Y1-18}">WEEK ONE · JOIN THE LAB</text>')
+    for c, x in zip(W1, XS):
+        s.append(box(c, x, Y1, W))
+    for x in XS[:-1]:
+        s.append(f'<path class="fb" d="M{x+W} {mid(Y1)} H{x+W+32}"/>')
+    # Down into the weekly cycle
+    turn = Y1 + H + 34
+    s.append(f'<path class="fb" d="M{right_mid} {Y1+H} V{turn} H{left_mid} V{Y2-8}"/>')
+    s.append(f'<text class="lab" x="{left_mid+36}" y="{Y2-20}">EVERY WEEK · FOR EACH PROJECT</text>')
+    # Weekly top row: 05 06 07 08
+    for cid, x in zip(["05", "06", "07", "08"], XS):
+        s.append(box(W7[cid], x, Y2, W))
+    for x in XS[:-1]:
+        s.append(f'<path class="fb" d="M{x+W} {mid(Y2)} H{x+W+32}"/>')
+    # Bottom row, right to left: 09 report, 10 review, 11 plan
+    s.append(f'<path class="fb" d="M{right_mid} {Y2+H} V{Y3-8}"/>')
+    s.append(box(W7["09"], 824, Y3, 368))
+    s.append(box(W7["10"], 424, Y3, 360))
+    s.append(box(W7["11"], 24, Y3, 360))
+    s.append(f'<path class="fa" d="M824 {mid(Y3)} H792"/>')
+    s.append(f'<path class="fa" d="M424 {mid(Y3)} H392"/>')
+    s.append(f'<path class="fb" d="M{left_mid} {Y3} V{Y2+H+8}"/>')
+    s.append(f'<text class="note" x="{left_mid+12}" y="{Y2+H+36}">next week</text>')
+    # Registry backbone
+    r = DATA["registry"]
+    s.append(f'<rect class="box agent planned" x="24" y="{YR}" width="1168" height="{RH}" rx="14"/>')
+    s.append(f'<text class="k" x="44" y="{YR+28}">{esc(r["tag"])}</text>')
+    s.append(chip("planned", 1192, YR - 2))
+    for i, line in enumerate(r["lines"]):
+        s.append(f'<text class="t" x="44" y="{YR+55+22*i}">{esc(line)}</text>')
+    for x in (204, 604, 1008):
+        s.append(f'<path class="dot" d="M{x} {Y3+H} V{YR}"/>')
+    s.append("</svg>")
+    return "\n".join(s)
+
+def chip_html(status):
+    return {"built": '<span class="chip chip-built">Built</span>',
+            "partial": '<span class="chip chip-partial">Partial</span>',
+            "planned": '<span class="chip chip-planned">Planned</span>',
+            "person": '<span class="chip chip-human">Person</span>'}[status]
+
+def skill_rows():
+    rows = []
+    for c in DATA["week_one"] + DATA["weekly"] + [DATA["registry"]]:
+        rows.append(f'<tr><td><strong>{esc(c["id"])}</strong> {esc(c["stage"])}</td><td>{chip_html(c["status"])}</td>'
+                    f'<td>{esc(c["existing"])}</td><td>{esc(c["to_build"])}</td></tr>')
+    return "\n".join(rows)
+
+page = (ROOT / "src" / "index.html").read_text()
+page = (page.replace("{{SCHEMATIC}}", schematic())
+            .replace("{{SKILL_ROWS}}", skill_rows())
+            .replace("{{UPDATED}}", datetime.date.today().strftime("%-d %B %Y")))
+(ROOT / "docs" / "index.html").write_text(page)
+counts = {}
+for c in DATA["week_one"] + DATA["weekly"] + [DATA["registry"]]:
+    counts[c["status"]] = counts.get(c["status"], 0) + 1
+print("wrote docs/index.html", counts)

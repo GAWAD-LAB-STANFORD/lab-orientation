@@ -1,0 +1,221 @@
+{
+  "_about": "One entry per box in the orientation schematic. build.py draws the SVG and the skill-map table from this file, so a status changes in one place. status: built | partial | planned | person.",
+  "week_one": [
+    {
+      "id": "01",
+      "stage": "Orient",
+      "tag": "ORIENT",
+      "who": "agent",
+      "status": "planned",
+      "title": "Meet the lab",
+      "lines": [
+        "Research programs, CellSeek,",
+        "Co-Scientists page, and the",
+        "lab's working rules"
+      ],
+      "skills": [
+        "lab-orientation"
+      ],
+      "existing": "None",
+      "to_build": "lab-orientation walks a new member through the lab site, the GitHub organization and the working rules."
+    },
+    {
+      "id": "02",
+      "stage": "Accounts",
+      "tag": "ACCOUNTS",
+      "who": "person",
+      "status": "person",
+      "title": "Join the lab spaces",
+      "lines": [
+        "GitHub: GAWAD-LAB-STANFORD",
+        "Claude: Gawad Lab seat",
+        "Sherlock: cluster account"
+      ],
+      "skills": [
+        "added by Chuck"
+      ],
+      "existing": "Done by hand",
+      "to_build": "A checklist inside lab-orientation that confirms each account works."
+    },
+    {
+      "id": "03",
+      "stage": "Project setup",
+      "tag": "PROJECTS",
+      "who": "agent",
+      "status": "planned",
+      "title": "Set up each project",
+      "lines": [
+        "Repo from the lab template",
+        "Shared Claude Project",
+        "Entry in your registry"
+      ],
+      "skills": [
+        "lab-project-setup"
+      ],
+      "existing": "None",
+      "to_build": "lab-project-setup creates a repo from the lab template, a shared Claude Project and a registry entry, once per project."
+    },
+    {
+      "id": "04",
+      "stage": "Lab marketplace",
+      "tag": "TOOLS",
+      "who": "agent",
+      "status": "partial",
+      "title": "Lab marketplace",
+      "lines": [
+        "Lab plugins on every seat",
+        "through Claude org settings"
+      ],
+      "skills": [
+        "gawad-lab-toolkit 0.1.0"
+      ],
+      "existing": "gawad-lab-toolkit 0.1.0, installed by each member from the marketplace repo",
+      "to_build": "Sync the marketplace from GitHub in the Claude organization settings and mark the lab plugins Required."
+    }
+  ],
+  "weekly": [
+    {
+      "id": "05",
+      "stage": "Background research",
+      "tag": "RESEARCH",
+      "who": "agent",
+      "status": "partial",
+      "title": "Read the field",
+      "lines": [
+        "PubMed, bioRxiv and Scite",
+        "Reading notes per project"
+      ],
+      "skills": [
+        "lab-brainstorm",
+        "+ lab-literature"
+      ],
+      "existing": "lab-brainstorm searches the literature for the background of a proposal",
+      "to_build": "lab-literature keeps reading notes for each project and adds to them each week."
+    },
+    {
+      "id": "06",
+      "stage": "Experiment design",
+      "tag": "DESIGN",
+      "who": "agent",
+      "status": "partial",
+      "title": "Design experiments",
+      "lines": [
+        "Hypothesis, controls, readout,",
+        "sample size, lead times"
+      ],
+      "skills": [
+        "lab-protocol, lab-schedule",
+        "+ lab-experiment-design"
+      ],
+      "existing": "lab-brainstorm (hypothesis, aims), lab-protocol (procedure, QC), lab-schedule (checks controls and lead times)",
+      "to_build": "lab-experiment-design writes one design per experiment, with controls and a sample-size calculation."
+    },
+    {
+      "id": "07",
+      "stage": "Public datasets",
+      "tag": "DATA",
+      "who": "agent",
+      "status": "planned",
+      "title": "Find public data",
+      "lines": [
+        "Archived datasets that test",
+        "or extend the question,",
+        "with accession numbers"
+      ],
+      "skills": [
+        "lab-dataset-finder"
+      ],
+      "existing": "None",
+      "to_build": "lab-dataset-finder searches public archives for data that tests or extends the project question and records each accession."
+    },
+    {
+      "id": "08",
+      "stage": "Analysis and graphs",
+      "tag": "ANALYZE",
+      "who": "agent",
+      "status": "partial",
+      "title": "Analyze and graph",
+      "lines": [
+        "R scripts read the data files",
+        "Sherlock pipelines for",
+        "sequencing data"
+      ],
+      "skills": [
+        "lab-week-log (R figures)",
+        "+ pipeline skills"
+      ],
+      "existing": "lab-week-log writes and runs R figures, the SH800 skills cover flow cytometry",
+      "to_build": "Skills that run the lab's Sherlock pipelines and read their outputs back into R."
+    },
+    {
+      "id": "09",
+      "stage": "Weekly report",
+      "tag": "REPORT",
+      "who": "agent",
+      "status": "built",
+      "title": "Weekly report to Chuck",
+      "lines": [
+        "One concise report per member,",
+        "a section per project, and a",
+        "source for every number"
+      ],
+      "skills": [
+        "lab-schedule, lab-week-log",
+        "+ lab-weekly-report"
+      ],
+      "existing": "lab-schedule, lab-week-log and lab-results-report each write a weekly or results report",
+      "to_build": "lab-weekly-report merges them into one report per member with a section for each project."
+    },
+    {
+      "id": "10",
+      "stage": "Review",
+      "tag": "REVIEW",
+      "who": "person",
+      "status": "person",
+      "title": "Chuck reads and decides",
+      "lines": [
+        "Continue, change course or",
+        "stop, for each project, and",
+        "answers the open asks"
+      ],
+      "skills": [],
+      "existing": "Done by Chuck",
+      "to_build": "None. This step stays with a person."
+    },
+    {
+      "id": "11",
+      "stage": "Next-week plan",
+      "tag": "PLAN",
+      "who": "agent",
+      "status": "built",
+      "title": "Plan next week",
+      "lines": [
+        "Tasks for each project, and",
+        "the result that would change",
+        "the plan"
+      ],
+      "skills": [
+        "lab-schedule, lab-week-log"
+      ],
+      "existing": "lab-schedule (goals, milestones, tasks) and lab-week-log (day-by-day plan)",
+      "to_build": "Folded into lab-weekly-report."
+    }
+  ],
+  "registry": {
+    "id": "R",
+    "stage": "Project registry",
+    "tag": "PROJECT REGISTRY",
+    "who": "agent",
+    "status": "planned",
+    "title": "Project registry",
+    "lines": [
+      "One file per member lists each project: its repo, its Claude Project, where its data live, and its weekly state.",
+      "Steps 05 to 11 read it and run once for each project, so a member with two or more projects still sends one report."
+    ],
+    "skills": [
+      "registry.yaml"
+    ],
+    "existing": "None. Each reporting skill handles one project per run today.",
+    "to_build": "A per-member registry file that every weekly skill reads."
+  }
+}

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab orientation · Gawad Lab</title>
+<meta name="description" content="How a new member joins the Gawad Lab, sets up each project, and runs the weekly research cycle with the lab's agent tools.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gawad Lab">
+<meta property="og:title" content="Lab orientation · Gawad Lab">
+<meta property="og:description" content="How a new member joins the Gawad Lab, sets up each project, and runs the weekly research cycle.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="https://gawadlab.org" aria-label="Gawad Lab website"><img src="assets/logo.png" alt="Stanford Medicine · Gawad Lab" width="592" height="164"><span>Lab orientation</span></a>
+    <ul class="nav-links">
+      <li><a href="#schematic">Schematic</a></li>
+      <li><a href="#week-one">Week one</a></li>
+      <li><a href="#weekly">Every week</a></li>
+      <li><a href="#skills">Skill map</a></li>
+      <li><a href="#rules">Working rules</a></li>
+      <li><a href="#build">Build plan</a></li>
+      <li class="ext"><a href="https://gawadlab.org">gawadlab.org</a></li>
+      <li class="ext"><a href="https://github.com/GAWAD-LAB-STANFORD">GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Lab orientation</span>
+    <h1>Welcome to the Gawad <em class="accent">Lab</em></h1>
+    <p class="lede">This site takes a new member through the lab's research, its GitHub organization and its Claude workspace. It then lays out the weekly cycle that each project runs on, from reading the field to the report Chuck reads each week.</p>
+    <div class="status-note">
+      <span><strong>Working schematic.</strong> Steps marked <span class="chip chip-planned">Planned</span> have no code yet. We will build them in the order under <a href="#build">Build plan</a>.</span>
+      <span class="muted">Updated 9 December 2026</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="schematic">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The schematic</span>
+      <h2>From first day to the weekly <em class="accent">cycle</em></h2>
+      <p>Each member joins once and then runs the weekly cycle for every project they hold. Blue steps are done by the member working with the lab's agent skills. Amber steps belong to a person. The skill under each box is the one that runs that step, or will run it once built.</p>
+    </div>
+    <div class="schematic-wrap">
+<svg viewBox="0 0 1216 948" role="img" aria-labelledby="sch-title sch-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="sch-title">Gawad Lab onboarding and weekly research cycle</title>
+<desc id="sch-desc">Week one: meet the lab, join the lab spaces, set up each project, receive the lab marketplace. Then every week, for each project: read the field, design experiments, find public data, analyze and graph, weekly report to Chuck, Chuck reads and decides, plan next week, and back to reading. A project registry under the cycle lets every step run once per project.</desc>
+<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4D7A8E"/></marker>
+  <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F6A30C"/></marker>
+</defs>
+<style>
+  .box{stroke-width:1.6}
+  .agent{fill:#E8F0F3;stroke:#4D7A8E}
+  .human{fill:#FFF4DF;stroke:#F6A30C}
+  .planned{fill:#F7FAFB;stroke-dasharray:7 5}
+  .k{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;fill:#2F5D70}
+  .kh{fill:#8C1515}
+  .h{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:19px;fill:#17212B}
+  .t{font-family:Inter,system-ui,sans-serif;font-size:14.5px;fill:#3A4652}
+  .sk{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;fill:#2F5D70}
+  .muted{fill:#64707C;font-family:Inter,system-ui,sans-serif;font-style:italic}
+  .chip{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em}
+  .c-built{fill:#2F5D70} .c-built-t{fill:#fff}
+  .c-partial{fill:#fff;stroke:#2F5D70;stroke-width:1.5} .c-partial-t{fill:#2F5D70}
+  .c-planned{fill:#fff;stroke:#9AA5AF;stroke-width:1.5;stroke-dasharray:4 3} .c-planned-t{fill:#64707C}
+  .lab{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;fill:#8C1515}
+  .note{font-family:Inter,system-ui,sans-serif;font-size:13px;fill:#64707C}
+  .fb{fill:none;stroke:#4D7A8E;stroke-width:2.5;marker-end:url(#ab)}
+  .fa{fill:none;stroke:#F6A30C;stroke-width:2.5;marker-end:url(#aa)}
+  .dot{fill:none;stroke:#9AA5AF;stroke-width:1.6;stroke-dasharray:3 4}
+</style>
+<text class="lab" x="24" y="38">WEEK ONE · JOIN THE LAB</text>
+<g><rect class="box agent planned" x="24" y="56" width="262" height="196" rx="14"/><text class="k" x="44" y="86">01 · ORIENT</text><rect class="c-planned" x="186" y="70" width="84" height="22" rx="11"/><text class="chip c-planned-t" x="228.0" y="85" text-anchor="middle">PLANNED</text><text class="h" x="44" y="116">Meet the lab</text><text class="t" x="44" y="144">Research programs, CellSeek,</text><text class="t" x="44" y="165">Co-Scientists page, and the</text><text class="t" x="44" y="186">lab&#x27;s working rules</text><text class="sk" x="44" y="234">lab-orientation</text></g>
+<g><rect class="box human" x="326" y="56" width="262" height="196" rx="14"/><text class="k kh" x="346" y="86">02 · ACCOUNTS · CHUCK</text><text class="h" x="346" y="116">Join the lab spaces</text><text class="t" x="346" y="144">GitHub: GAWAD-LAB-STANFORD</text><text class="t" x="346" y="165">Claude: Gawad Lab seat</text><text class="t" x="346" y="186">Sherlock: cluster account</text><text class="sk muted" x="346" y="234">added by Chuck</text></g>
+<g><rect class="box agent planned" x="628" y="56" width="262" height="196" rx="14"/><text class="k" x="648" y="86">03 · PROJECTS</text><rect class="c-planned" x="790" y="70" width="84" height="22" rx="11"/><text class="chip c-planned-t" x="832.0" y="85" text-anchor="middle">PLANNED</text><text class="h" x="648" y="116">Set up each project</text><text class="t" x="648" y="144">Repo from the lab template</text><text class="t" x="648" y="165">Shared Claude Project</text><text class="t" x="648" y="186">Entry in your registry</text><text class="sk" x="648" y="234">lab-project-setup</text></g>
+<g><rect class="box agent" x="930" y="56" width="262" height="196" rx="14"/><text class="k" x="950" y="86">04 · TOOLS</text><rect class="c-partial" x="1098" y="70" width="78" height="22" rx="11"/><text class="chip c-partial-t" x="1137.0" y="85" text-anchor="middle">PARTIAL</text><text class="h" x="950" y="116">Lab marketplace</text><text class="t" x="950" y="144">Lab plugins on every seat</text><text class="t" x="950" y="165">through Claude org settings</text><text class="sk" x="950" y="234">gawad-lab-toolkit 0.1.0</text></g>
+<path class="fb" d="M286 154 H318"/>
+<path class="fb" d="M588 154 H620"/>
+<path class="fb" d="M890 154 H922"/>
+<path class="fb" d="M1061 252 V286 H159 V330"/>
+<text class="lab" x="195" y="318">EVERY WEEK · FOR EACH PROJECT</text>
+<g><rect class="box agent" x="24" y="338" width="262" height="196" rx="14"/><text class="k" x="44" y="368">05 · RESEARCH</text><rect class="c-partial" x="192" y="352" width="78" height="22" rx="11"/><text class="chip c-partial-t" x="231.0" y="367" text-anchor="middle">PARTIAL</text><text class="h" x="44" y="398">Read the field</text><text class="t" x="44" y="426">PubMed, bioRxiv and Scite</text><text class="t" x="44" y="447">Reading notes per project</text><text class="sk" x="44" y="498">lab-brainstorm</text><text class="sk" x="44" y="516">+ lab-literature</text></g>
+<g><rect class="box agent" x="326" y="338" width="262" height="196" rx="14"/><text class="k" x="346" y="368">06 · DESIGN</text><rect class="c-partial" x="494" y="352" width="78" height="22" rx="11"/><text class="chip c-partial-t" x="533.0" y="367" text-anchor="middle">PARTIAL</text><text class="h" x="346" y="398">Design experiments</text><text class="t" x="346" y="426">Hypothesis, controls, readout,</text><text class="t" x="346" y="447">sample size, lead times</text><text class="sk" x="346" y="498">lab-protocol, lab-schedule</text><text class="sk" x="346" y="516">+ lab-experiment-design</text></g>
+<g><rect class="box agent planned" x="628" y="338" width="262" height="196" rx="14"/><text class="k" x="648" y="368">07 · DATA</text><rect class="c-planned" x="790" y="352" width="84" height="22" rx="11"/><text class="chip c-planned-t" x="832.0" y="367" text-anchor="middle">PLANNED</text><text class="h" x="648" y="398">Find public data</text><text class="t" x="648" y="426">Archived datasets that test</text><text class="t" x="648" y="447">or extend the question,</text><text class="t" x="648" y="468">with accession numbers</text><text class="sk" x="648" y="516">lab-dataset-finder</text></g>
+<g><rect class="box agent" x="930" y="338" width="262" height="196" rx="14"/><text class="k" x="950" y="368">08 · ANALYZE</text><rect class="c-partial" x="1098" y="352" width="78" height="22" rx="11"/><text class="chip c-partial-t" x="1137.0" y="367" text-anchor="middle">PARTIAL</text><text class="h" x="950" y="398">Analyze and graph</text><text class="t" x="950" y="426">R scripts read the data files</text><text class="t" x="950" y="447">Sherlock pipelines for</text><text class="t" x="950" y="468">sequencing data</text><text class="sk" x="950" y="498">lab-week-log (R figures)</text><text class="sk" x="950" y="516">+ pipeline skills</text></g>
+<path class="fb" d="M286 436 H318"/>
+<path class="fb" d="M588 436 H620"/>
+<path class="fb" d="M890 436 H922"/>
+<path class="fb" d="M1061 534 V586"/>
+<g><rect class="box agent" x="824" y="594" width="368" height="196" rx="14"/><text class="k" x="844" y="624">09 · REPORT</text><rect class="c-built" x="1114" y="608" width="62" height="22" rx="11"/><text class="chip c-built-t" x="1145.0" y="623" text-anchor="middle">BUILT</text><text class="h" x="844" y="654">Weekly report to Chuck</text><text class="t" x="844" y="682">One concise report per member,</text><text class="t" x="844" y="703">a section per project, and a</text><text class="t" x="844" y="724">source for every number</text><text class="sk" x="844" y="754">lab-schedule, lab-week-log</text><text class="sk" x="844" y="772">+ lab-weekly-report</text></g>
+<g><rect class="box human" x="424" y="594" width="360" height="196" rx="14"/><text class="k kh" x="444" y="624">10 · REVIEW · CHUCK</text><text class="h" x="444" y="654">Chuck reads and decides</text><text class="t" x="444" y="682">Continue, change course or</text><text class="t" x="444" y="703">stop, for each project, and</text><text class="t" x="444" y="724">answers the open asks</text></g>
+<g><rect class="box agent" x="24" y="594" width="360" height="196" rx="14"/><text class="k" x="44" y="624">11 · PLAN</text><rect class="c-built" x="306" y="608" width="62" height="22" rx="11"/><text class="chip c-built-t" x="337.0" y="623" text-anchor="middle">BUILT</text><text class="h" x="44" y="654">Plan next week</text><text class="t" x="44" y="682">Tasks for each project, and</text><text class="t" x="44" y="703">the result that would change</text><text class="t" x="44" y="724">the plan</text><text class="sk" x="44" y="772">lab-schedule, lab-week-log</text></g>
+<path class="fa" d="M824 692 H792"/>
+<path class="fa" d="M424 692 H392"/>
+<path class="fb" d="M159 594 V542"/>
+<text class="note" x="171" y="570">next week</text>
+<rect class="box agent planned" x="24" y="836" width="1168" height="96" rx="14"/>
+<text class="k" x="44" y="864">PROJECT REGISTRY</text>
+<rect class="c-planned" x="1092" y="848" width="84" height="22" rx="11"/><text class="chip c-planned-t" x="1134.0" y="863" text-anchor="middle">PLANNED</text>
+<text class="t" x="44" y="891">One file per member lists each project: its repo, its Claude Project, where its data live, and its weekly state.</text>
+<text class="t" x="44" y="913">Steps 05 to 11 read it and run once for each project, so a member with two or more projects still sends one report.</text>
+<path class="dot" d="M204 790 V836"/>
+<path class="dot" d="M604 790 V836"/>
+<path class="dot" d="M1008 790 V836"/>
+</svg>
+    </div>
+    <div class="legend" aria-label="Legend">
+      <span><i class="swatch swatch-agent"></i>Member with agent skills</span>
+      <span><i class="swatch swatch-human"></i>A person decides</span>
+      <span><span class="chip chip-built">Built</span> skill exists in the lab</span>
+      <span><span class="chip chip-partial">Partial</span> covered in part by existing skills</span>
+      <span><span class="chip chip-planned">Planned</span> to be built</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="week-one">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Week one</span>
+      <h2>Join the <em class="accent">lab</em></h2>
+      <p>A new member does these four steps once. Steps 03 and 04 repeat whenever a member takes on a new project or the lab adds a skill.</p>
+    </div>
+    <div class="cards">
+      <article class="card planned">
+        <div class="k"><span>01 · Orient</span><span class="chip chip-planned">Planned</span></div>
+        <h3>Meet the lab</h3>
+        <ul>
+          <li>The four research programs on the <a href="https://gawadlab.org/research.html">Research page</a></li>
+          <li>The lab's data browsers on <a href="https://gawadlab.org/apps.html">CellSeek</a></li>
+          <li>How we work with agents, on the <a href="https://gawadlab.org/ai.html">Co-Scientists page</a></li>
+          <li>Starting links on the <a href="https://gawadlab.org/resources.html">Resources page</a></li>
+          <li>The <a href="#rules">working rules</a> below</li>
+        </ul>
+        <p class="skill">lab-orientation</p>
+      </article>
+      <article class="card">
+        <div class="k"><span>02 · Accounts</span><span class="chip chip-human">Chuck</span></div>
+        <h3>Join the lab spaces</h3>
+        <ul>
+          <li><strong>GitHub.</strong> Send Chuck your GitHub username and he adds you to <a href="https://github.com/GAWAD-LAB-STANFORD">GAWAD-LAB-STANFORD</a>.</li>
+          <li><strong>Claude.</strong> Chuck adds your Stanford email to the Gawad Lab organization in Claude.</li>
+          <li><strong>Sherlock.</strong> Stanford's research cluster, where the lab's sequencing pipelines run.</li>
+        </ul>
+      </article>
+      <article class="card planned">
+        <div class="k"><span>03 · Projects</span><span class="chip chip-planned">Planned</span></div>
+        <h3>Set up each project</h3>
+        <p>For each project, the setup skill will:</p>
+        <ul>
+          <li>create a repository in the lab organization from the lab's project template</li>
+          <li>create a shared Claude Project with the project's question and key papers</li>
+          <li>add the project to the member's registry</li>
+        </ul>
+        <p class="skill">lab-project-setup</p>
+      </article>
+      <article class="card">
+        <div class="k"><span>04 · Tools</span><span class="chip chip-partial">Partial</span></div>
+        <h3>Lab marketplace</h3>
+        <p>The lab's skills live in <a href="https://github.com/GAWAD-LAB-STANFORD/gawad-lab-marketplace">gawad-lab-marketplace</a>. Today a member installs the toolkit from that repository. We will sync the marketplace into the Claude organization's settings and mark the lab plugins Required, so they arrive with each new seat in chat, Cowork and Claude Code.</p>
+        <p class="skill">gawad-lab-toolkit 0.1.0</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="weekly">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Every week</span>
+      <h2>One cycle per <em class="accent">project</em></h2>
+      <p>Each project runs steps 05 to 11 every week. A member with two projects runs the cycle twice and still sends Chuck one report, with a section for each project.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="k"><span>05 · Research</span><span class="chip chip-partial">Partial</span></div>
+        <h3>Read the field</h3>
+        <p>Search PubMed, bioRxiv and Scite for the project question, and keep reading notes that carry over from week to week.</p>
+      </article>
+      <article class="card">
+        <div class="k"><span>06 · Design</span><span class="chip chip-partial">Partial</span></div>
+        <h3>Design experiments</h3>
+        <p>State the hypothesis, the controls, the readout and the number of samples needed to see the effect. Check reagent and sequencing lead times before the week starts.</p>
+      </article>
+      <article class="card planned">
+        <div class="k"><span>07 · Data</span><span class="chip chip-planned">Planned</span></div>
+        <h3>Find public data</h3>
+        <p>Search the public archives for datasets that test or extend the question before generating new data. Record each accession, its access tier and what it holds.</p>
+      </article>
+      <article class="card">
+        <div class="k"><span>08 · Analyze</span><span class="chip chip-partial">Partial</span></div>
+        <h3>Analyze and graph</h3>
+        <p>Write R scripts that read the data files and draw the figures. Sequencing data go through the lab's Sherlock pipelines, listed on the <a href="https://github.com/GAWAD-LAB-STANFORD">GitHub organization page</a>.</p>
+      </article>
+    </div>
+
+    <div class="report" style="margin-top:2.5rem">
+      <div>
+        <h3>The weekly report <span class="chip chip-built">Built</span> <span class="chip chip-planned">Merge planned</span></h3>
+        <p class="muted">Draft format for Chuck to set.</p>
+        <p>Three lab skills write weekly or results reports today: <code>lab-schedule</code>, <code>lab-week-log</code> and <code>lab-results-report</code>. We will merge them into <code>lab-weekly-report</code>. It will read the member's registry and write one report with a section for each project.</p>
+        <p>Every number in the report names the file or the command it came from. A result of zero carries its denominator and a positive control. Chuck reads the report, then decides for each project whether to continue, change course or stop. The member's plan for next week starts from his answer.</p>
+      </div>
+      <div class="report-page" aria-label="Example layout of the weekly report">
+        <div class="meta">
+          <b>Member</b><span>Name, role</span>
+          <b>Week of</b><span>date</span>
+          <b>Projects</b><span>1 to N, from the registry</span>
+        </div>
+        <div class="proj">
+          <h4>Project A · status</h4>
+          <ol>
+            <li>What I did, and why</li>
+            <li>Key result: one figure, numbers with their source files</li>
+            <li>What it means</li>
+            <li>Decision I need from Chuck</li>
+            <li>Next week: tasks, and the result that would change the plan</li>
+          </ol>
+        </div>
+        <div class="proj">
+          <h4>Project B · status</h4>
+          <ol><li>Same five parts</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Skill map</span>
+      <h2>What exists and what we will <em class="accent">build</em></h2>
+      <p>One row per step in the schematic. The same file draws both the schematic and this table.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Status</th><th>What exists today</th><th>What we will build</th></tr></thead>
+        <tbody>
+<tr><td><strong>01</strong> Orient</td><td><span class="chip chip-planned">Planned</span></td><td>None</td><td>lab-orientation walks a new member through the lab site, the GitHub organization and the working rules.</td></tr>
+<tr><td><strong>02</strong> Accounts</td><td><span class="chip chip-human">Person</span></td><td>Done by hand</td><td>A checklist inside lab-orientation that confirms each account works.</td></tr>
+<tr><td><strong>03</strong> Project setup</td><td><span class="chip chip-planned">Planned</span></td><td>None</td><td>lab-project-setup creates a repo from the lab template, a shared Claude Project and a registry entry, once per project.</td></tr>
+<tr><td><strong>04</strong> Lab marketplace</td><td><span class="chip chip-partial">Partial</span></td><td>gawad-lab-toolkit 0.1.0, installed by each member from the marketplace repo</td><td>Sync the marketplace from GitHub in the Claude organization settings and mark the lab plugins Required.</td></tr>
+<tr><td><strong>05</strong> Background research</td><td><span class="chip chip-partial">Partial</span></td><td>lab-brainstorm searches the literature for the background of a proposal</td><td>lab-literature keeps reading notes for each project and adds to them each week.</td></tr>
+<tr><td><strong>06</strong> Experiment design</td><td><span class="chip chip-partial">Partial</span></td><td>lab-brainstorm (hypothesis, aims), lab-protocol (procedure, QC), lab-schedule (checks controls and lead times)</td><td>lab-experiment-design writes one design per experiment, with controls and a sample-size calculation.</td></tr>
+<tr><td><strong>07</strong> Public datasets</td><td><span class="chip chip-planned">Planned</span></td><td>None</td><td>lab-dataset-finder searches public archives for data that tests or extends the project question and records each accession.</td></tr>
+<tr><td><strong>08</strong> Analysis and graphs</td><td><span class="chip chip-partial">Partial</span></td><td>lab-week-log writes and runs R figures, the SH800 skills cover flow cytometry</td><td>Skills that run the lab&#x27;s Sherlock pipelines and read their outputs back into R.</td></tr>
+<tr><td><strong>09</strong> Weekly report</td><td><span class="chip chip-built">Built</span></td><td>lab-schedule, lab-week-log and lab-results-report each write a weekly or results report</td><td>lab-weekly-report merges them into one report per member with a section for each project.</td></tr>
+<tr><td><strong>10</strong> Review</td><td><span class="chip chip-human">Person</span></td><td>Done by Chuck</td><td>None. This step stays with a person.</td></tr>
+<tr><td><strong>11</strong> Next-week plan</td><td><span class="chip chip-built">Built</span></td><td>lab-schedule (goals, milestones, tasks) and lab-week-log (day-by-day plan)</td><td>Folded into lab-weekly-report.</td></tr>
+<tr><td><strong>R</strong> Project registry</td><td><span class="chip chip-planned">Planned</span></td><td>None. Each reporting skill handles one project per run today.</td><td>A per-member registry file that every weekly skill reads.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rules">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Working rules</span>
+      <h2>How we work with <em class="accent">agents</em></h2>
+      <p>Agents run much of the work in the middle of each cycle. A scientist decides what to test and checks what comes back. These rules apply to every analysis and every report, whoever or whatever wrote it.</p>
+    </div>
+    <ol class="rules">
+      <li><strong>Every number has a source.</strong> It comes from a file you read or a command you ran, and the report names which.</li>
+      <li><strong>Compute values from the data.</strong> Scripts read the data files. A constant typed into a script is labeled as a choice and not as a result.</li>
+      <li><strong>A negative result carries its denominator and a positive control.</strong> "0 of N cells checked" is a result. "0" alone is not.</li>
+      <li><strong>Figures are drawn in R</strong> from the data files, and every figure is opened and checked before it goes in a report.</li>
+      <li><strong>Tune on a few samples first.</strong> Settle a pipeline on hard cases plus a negative control, then run the full cohort once.</li>
+      <li><strong>A person signs off.</strong> Nothing leaves the lab, for the bench, a paper or the clinic, until a scientist has checked it.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt" id="build">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Build plan</span>
+      <h2>Where the code will <em class="accent">go</em></h2>
+      <p>New skills go into the lab marketplace as a second plugin, beside the toolkit that exists today. The project template is its own repository. This site holds the schematic and the component list that drives it.</p>
+    </div>
+<pre class="tree"><span class="b">GAWAD-LAB-STANFORD/</span>
+├── <span class="b">gawad-lab-marketplace/</span>          <span class="c"># the lab's Claude plugins</span>
+│   └── plugins/
+│       ├── gawad-lab-toolkit/        <span class="c"># built, v0.1.0: lab-brainstorm, lab-protocol,</span>
+│       │                             <span class="c">#   lab-results-report, lab-schedule</span>
+│       └── <span class="p">gawad-lab-onboarding/</span>     <span class="c"># planned</span>
+│           └── skills/
+│               ├── <span class="p">lab-orientation/</span>        <span class="c"># step 01</span>
+│               ├── <span class="p">lab-project-setup/</span>      <span class="c"># step 03, writes the registry</span>
+│               ├── <span class="p">lab-literature/</span>         <span class="c"># step 05</span>
+│               ├── <span class="p">lab-experiment-design/</span>  <span class="c"># step 06</span>
+│               ├── <span class="p">lab-dataset-finder/</span>     <span class="c"># step 07</span>
+│               ├── <span class="p">lab-pipelines/</span>          <span class="c"># step 08, runs the Sherlock pipelines</span>
+│               └── <span class="p">lab-weekly-report/</span>       <span class="c"># steps 09 and 11, one report per member</span>
+├── <span class="p">lab-project-template/</span>           <span class="c"># planned: copied once per project by step 03</span>
+│   ├── README.md                     <span class="c"># question, aims, people</span>
+│   ├── project.yaml                  <span class="c"># the registry entry for this project</span>
+│   ├── literature/                   <span class="c"># reading notes</span>
+│   ├── design/                       <span class="c"># experiment designs</span>
+│   ├── data/                         <span class="c"># pointers and accessions only, never raw or patient data</span>
+│   ├── analysis/                     <span class="c"># R scripts</span>
+│   ├── figures/
+│   └── reports/weekly/
+└── <span class="b">lab-orientation/</span>                <span class="c"># this site</span>
+    ├── components.json               <span class="c"># every box in the schematic, with its status</span>
+    ├── build.py                      <span class="c"># draws the schematic and the skill map</span>
+    └── docs/                         <span class="c"># the published page</span></pre>
+
+    <div class="phases" style="margin-top:1.75rem">
+      <div class="phase"><h3>1 · Join</h3><p>lab-orientation, lab-project-setup, the project template and the registry. Sync the marketplace into the Claude organization.</p></div>
+      <div class="phase"><h3>2 · Report</h3><p>Merge the three reporting skills into lab-weekly-report, reading the registry, with one section per project.</p></div>
+      <div class="phase"><h3>3 · Research</h3><p>lab-literature, lab-experiment-design and lab-dataset-finder.</p></div>
+      <div class="phase"><h3>4 · Pipelines</h3><p>lab-pipelines, which submits the lab's Sherlock pipelines and reads their outputs back into R.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <img src="assets/logo.png" alt="Stanford Medicine · Gawad Lab">
+    <span><a href="https://gawadlab.org">gawadlab.org</a> · <a href="https://github.com/GAWAD-LAB-STANFORD">GitHub</a> · <a href="https://github.com/GAWAD-LAB-STANFORD/lab-orientation">Source for this page</a></span>
+    <span>Gawad Lab, Department of Pediatrics, Stanford Medicine</span>
+  </div>
+</footer>
+</body>
+</html>
