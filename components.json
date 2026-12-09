@@ -16,8 +16,8 @@
       "skills": [
         "lab-orientation"
       ],
-      "existing": "lab-orientation in gawad-lab-onboarding 0.1.0, in review in pull request #2 of Gawad-Lab-Co-Scientists",
-      "to_build": "Release it to every seat through organization sync."
+      "existing": "lab-orientation in gawad-lab-onboarding 0.1.0, released in Gawad-Lab-Co-Scientists.",
+      "to_build": "Reach every seat through organization sync."
     },
     {
       "id": "02",
@@ -52,8 +52,8 @@
       "skills": [
         "lab-project-setup"
       ],
-      "existing": "lab-project-setup in gawad-lab-onboarding 0.1.0, in review in pull request #2 of Gawad-Lab-Co-Scientists. It was tested end to end on a test project.",
-      "to_build": "Release it to every seat through organization sync."
+      "existing": "lab-project-setup in gawad-lab-onboarding 0.1.0, released in Gawad-Lab-Co-Scientists and tested end to end on a test project.",
+      "to_build": "Reach every seat through organization sync."
     },
     {
       "id": "04",
@@ -64,14 +64,14 @@
       "title": "Co-Scientists plugins",
       "lines": [
         "Gawad-Lab-Co-Scientists, a",
-        "private marketplace. Org settings",
-        "will make the plugins Required."
+        "private marketplace with two",
+        "plugins. Org sync is next."
       ],
       "skills": [
         "gawad-lab-toolkit 0.1.0",
         "gawad-lab-onboarding 0.1.0"
       ],
-      "existing": "The private marketplace Gawad-Lab-Co-Scientists holds gawad-lab-toolkit 0.1.0. gawad-lab-onboarding 0.1.0 is in review in pull request #2.",
+      "existing": "The private marketplace Gawad-Lab-Co-Scientists holds gawad-lab-toolkit 0.1.0 and gawad-lab-onboarding 0.1.0.",
       "to_build": "Chuck will sync Gawad-Lab-Co-Scientists in the Gawad Lab organization's settings and mark the lab plugins Required."
     }
   ],
