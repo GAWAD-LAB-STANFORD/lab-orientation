@@ -201,7 +201,7 @@ def question_rows():
     return "\n".join(rows)
 
 def flag_items():
-    return "\n".join(f"<li>{esc(resolve(f))}</li>" for f in CHECKIN["response_needed_when"])
+    return "\n".join(f"<li>{esc(resolve(f['text']))}</li>" for f in CHECKIN["response_needed_when"])
 
 def skill_rows():
     rows = []
