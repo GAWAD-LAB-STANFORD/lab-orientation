@@ -191,3 +191,4 @@ section[id] { scroll-margin-top: 100px; }
   .qtable td.qn { width: auto; padding-bottom: 0; }
   td code { white-space: normal; }
 }
+.rtag-save { background: #fff; border: 1px dashed var(--primary-light); color: var(--primary); }

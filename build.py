@@ -29,8 +29,9 @@ XS = [24, 326, 628, 930]     # left edges of the four columns
 Y1 = 56                      # week-one row
 Y2 = Y1 + H + 86             # weekly top row
 Y3 = Y2 + H + 60             # weekly bottom row
-YR = Y3 + H + 46             # registry bar
-RH = 96                      # registry bar height
+YR = Y3 + H + 46             # project record bar and the paper box
+RH = 150                     # their height
+REC_W = 836                  # record bar width; the paper box takes the rest of the row
 VB_H = YR + RH + 16          # viewBox height
 
 def chip(status, right, y):
@@ -62,7 +63,8 @@ def schematic_desc():
     week = ", ".join(c["title"].lower() for c in DATA["week_one"])
     cycle = ", ".join(c["title"].lower() for c in DATA["weekly"])
     return (f"In week one a new member works through {week}. Every week, each project then runs through {cycle}, "
-            f"and returns to the first weekly step. A project registry under the cycle lets steps 05 to 11 run once for each project.")
+            f"and returns to the first weekly step. Under the cycle, each project's record holds its goals, dated estimates, "
+            f"and methods and results entries, which step 12 assembles into the paper.")
 
 def schematic():
     W1, W7 = DATA["week_one"], {c["id"]: c for c in DATA["weekly"]}
@@ -121,15 +123,20 @@ def schematic():
     s.append(f'<path class="fa" d="M424 {mid(Y3)} H392"/>')
     s.append(f'<path class="fb" d="M{left_mid} {Y3} V{Y2+H+8}"/>')
     s.append(f'<text class="note" x="{left_mid+12}" y="{Y2+H+36}">next week</text>')
-    # Registry backbone
+    # Project record bar, then the paper it feeds
     r = DATA["registry"]
-    s.append(f'<rect class="box agent planned" x="24" y="{YR}" width="1168" height="{RH}" rx="14"/>')
-    s.append(f'<text class="k" x="44" y="{YR+28}">{esc(r["tag"])}</text>')
-    s.append(chip("planned", 1192, YR - 2))
+    rec_cls = "box agent" + (" planned" if r["status"] == "planned" else "")
+    s.append(f'<rect class="{rec_cls}" x="24" y="{YR}" width="{REC_W}" height="{RH}" rx="14"/>')
+    s.append(f'<text class="k" x="44" y="{YR+30}">{esc(r["tag"])}</text>')
+    if r["status"] in CHIP:
+        s.append(chip(r["status"], 24 + REC_W, YR))
     for i, line in enumerate(r["lines"]):
-        s.append(f'<text class="t" x="44" y="{YR+55+22*i}">{esc(line)}</text>')
-    for x in (204, 604, 1008):
+        s.append(f'<text class="t" x="44" y="{YR+58+22*i}">{esc(line)}</text>')
+    for x in (204, 604, 840):   # steps 11, 10 and 09 write to the record
         s.append(f'<path class="dot" d="M{x} {Y3+H} V{YR}"/>')
+    px = 24 + REC_W + 40
+    s.append(box(DATA["paper"], px, YR, 1192 - px, RH))
+    s.append(f'<path class="fb" d="M{24+REC_W} {YR+RH//2} H{px-8}"/>')
     s.append("</svg>")
     return "\n".join(s)
 
@@ -139,7 +146,7 @@ CHIP_HTML = {"built": '<span class="chip chip-built">Built</span>',
              "person": '<span class="chip chip-human">Chuck</span>'}
 LEGEND_TEXT = {"built": "skill exists in the lab", "partial": "covered in part by existing skills",
                "planned": "to be built", "person": "done by Chuck"}
-ALL = DATA["week_one"] + DATA["weekly"] + [DATA["registry"]]
+ALL = DATA["week_one"] + DATA["weekly"] + [DATA["registry"], DATA["paper"]]
 
 # ---------- Weekly check-in ----------
 CHECKIN = json.loads((ROOT / "checkin.json").read_text())
@@ -187,6 +194,8 @@ def question_rows():
         rows.append(f'<tr class="grp"><td colspan="3">{esc(g["name"])} <span class="muted">· {scope}</span></td></tr>')
         for q in g["questions"]:
             tags = " ".join(f'<span class="rtag rtag-{k}">{esc(LABEL[k])}</span>' for k in q["informs"])
+            if q.get("saves_to"):
+                tags += ' <span class="rtag rtag-save">Saved to {}/</span>'.format(esc(q["saves_to"]))
             cond = f' <span class="muted">Asked only if {esc(resolve(q["ask_if"]))}.</span>' if q.get("ask_if") else ""
             rows.append(f'<tr><td class="qn">{q["n"]}</td><td>{esc(resolve(q["ask"]))}{cond}</td><td>{tags}</td></tr>')
     return "\n".join(rows)

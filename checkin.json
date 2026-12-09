@@ -1,57 +1,158 @@
 {
   "_about": "The weekly check-in, designed backward from Chuck's response. build.py numbers the questions in the order below and replaces each {q:key} with 'question N'. The planned lab-weekly-report skill will ask these same questions, so this file is the single source for both. Draft for Chuck to set.",
   "responses": [
-    {"key": "continue", "label": "Continue", "kind": "direction",
-     "effect": "Next week's plan stands as the member wrote it."},
-    {"key": "change", "label": "Change course", "kind": "direction",
-     "effect": "Chuck names the change, and it becomes the first item in next week's plan."},
-    {"key": "stop", "label": "Stop", "kind": "direction",
-     "effect": "The project closes in the registry with Chuck's reason. Its days move to the member's other projects, or to a project Chuck names."},
-    {"key": "unblock", "label": "Unblock", "kind": "action",
-     "effect": "Chuck approves an order or a sequencing run, submits or signs a data access request, reads a draft, or makes an introduction."},
-    {"key": "meet", "label": "Meet", "kind": "action",
-     "effect": "Chuck and the member meet to discuss the project before the next check-in."},
-    {"key": "rebalance", "label": "Shift time", "kind": "member",
-     "effect": "Chuck moves days between a member's projects for the coming week."}
+    {
+      "key": "continue",
+      "label": "Continue",
+      "kind": "direction",
+      "effect": "Next week's plan stands as the member wrote it."
+    },
+    {
+      "key": "change",
+      "label": "Change course",
+      "kind": "direction",
+      "effect": "Chuck names the change, and it becomes the first item in next week's plan."
+    },
+    {
+      "key": "stop",
+      "label": "Stop",
+      "kind": "direction",
+      "effect": "The project closes in the registry with Chuck's reason. Its days move to the member's other projects, or to a project Chuck names."
+    },
+    {
+      "key": "unblock",
+      "label": "Unblock",
+      "kind": "action",
+      "effect": "Chuck approves an order or a sequencing run, submits or signs a data access request, reads a draft, or makes an introduction."
+    },
+    {
+      "key": "meet",
+      "label": "Meet",
+      "kind": "action",
+      "effect": "Chuck and the member meet to discuss the project before the next check-in."
+    },
+    {
+      "key": "rebalance",
+      "label": "Shift time",
+      "kind": "member",
+      "effect": "Chuck moves days between a member's projects for the coming week."
+    }
   ],
   "groups": [
-    {"name": "Last week", "scope": "project", "questions": [
-      {"key": "plan",
-       "ask": "Which planned items got done, which slipped and which were dropped? For each slip, give the reason and the new date. What did you work on that was not in the plan, and which aim did it serve?",
-       "ask_if": "last week's check-in exists",
-       "informs": ["continue", "change"]},
-      {"key": "prediction",
-       "ask": "Last week you named the result that would change your plan. Did it happen?",
-       "ask_if": "last week's check-in named one",
-       "informs": ["change", "stop"]}
-    ]},
-    {"name": "This week's result", "scope": "project", "questions": [
-      {"key": "result",
-       "ask": "What is the headline result? Give the figure, n as patients and as cells, how the positive and negative controls behaved, and the file or command each number came from. If there is no new result, say so.",
-       "informs": ["continue", "change", "stop"]},
-      {"key": "meaning",
-       "ask": "Is the result solid, suggestive, or in need of a repeat? What does it mean for the aim's hypothesis, and what would a skeptic say?",
-       "ask_if": "{q:result} reports a result",
-       "informs": ["continue", "change", "stop", "meet"]}
-    ]},
-    {"name": "What you need", "scope": "project", "questions": [
-      {"key": "ask",
-       "ask": "Is there a decision for Chuck, a draft for him to read, or something to talk through? Give the options, your recommendation and the date you need an answer by.",
-       "informs": ["change", "stop", "unblock", "meet"]},
-      {"key": "blocked",
-       "ask": "What is blocked, waiting, or must be ordered or booked now for a later step? Include data access requests. For each item, give who it waits on, the date, the cost of any order and the step it holds up.",
-       "informs": ["unblock"]}
-    ]},
-    {"name": "Next week", "scope": "project", "questions": [
-      {"key": "next",
-       "ask": "What are next week's one to three goals, and which aim does each serve? What result would tell you to stop or change course? Has the project's next milestone or its date changed?",
-       "informs": ["continue", "change", "stop"]}
-    ]},
-    {"name": "Across your projects", "scope": "member", "questions": [
-      {"key": "days",
-       "ask": "How many days went to each of your projects this week, and how many were lost to waiting or failed runs? How many days do you have next week, and how will you split them?",
-       "informs": ["rebalance"]}
-    ]}
+    {
+      "name": "Last week",
+      "scope": "project",
+      "questions": [
+        {
+          "key": "plan",
+          "ask": "Which planned items got done, which slipped and which were dropped? For each slip, give the reason and the new date. What did you work on that was not in the plan, and which aim did it serve?",
+          "ask_if": "last week's check-in exists",
+          "informs": [
+            "continue",
+            "change"
+          ]
+        },
+        {
+          "key": "prediction",
+          "ask": "Last week you named the result that would change your plan. Did it happen?",
+          "ask_if": "last week's check-in named one",
+          "informs": [
+            "change",
+            "stop"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "This week's result",
+      "scope": "project",
+      "questions": [
+        {
+          "key": "result",
+          "ask": "What is the headline result? Give the figure, n as patients and as cells, how the positive and negative controls behaved, and the file or command each number came from. If there is no new result, say so.",
+          "informs": [
+            "continue",
+            "change",
+            "stop"
+          ],
+          "saves_to": "results"
+        },
+        {
+          "key": "meaning",
+          "ask": "Is the result solid, suggestive, or in need of a repeat? What does it mean for the aim's hypothesis, and what would a skeptic say?",
+          "ask_if": "{q:result} reports a result",
+          "informs": [
+            "continue",
+            "change",
+            "stop",
+            "meet"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "What you need",
+      "scope": "project",
+      "questions": [
+        {
+          "key": "ask",
+          "ask": "Is there a decision for Chuck, a draft for him to read, or something to talk through? Give the options, your recommendation and the date you need an answer by.",
+          "informs": [
+            "change",
+            "stop",
+            "unblock",
+            "meet"
+          ]
+        },
+        {
+          "key": "blocked",
+          "ask": "What is blocked, waiting, or must be ordered or booked now for a later step? Include data access requests. For each item, give who it waits on, the date, the cost of any order and the step it holds up.",
+          "informs": [
+            "unblock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Next week",
+      "scope": "project",
+      "questions": [
+        {
+          "key": "next",
+          "ask": "What are next week's one to three goals, and which aim does each serve? What result would tell you to stop or change course? Is each open goal's estimated completion date still realistic? If not, give the new date and the reason.",
+          "informs": [
+            "continue",
+            "change",
+            "stop"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "For the paper record",
+      "scope": "project",
+      "questions": [
+        {
+          "key": "method",
+          "ask": "Did a method run for the first time or change this week? Name the protocol or script, its version, the software versions and what changed.",
+          "informs": [],
+          "saves_to": "methods"
+        }
+      ]
+    },
+    {
+      "name": "Across your projects",
+      "scope": "member",
+      "questions": [
+        {
+          "key": "days",
+          "ask": "How many days went to each of your projects this week, and how many were lost to waiting or failed runs? How many days do you have next week, and how will you split them?",
+          "informs": [
+            "rebalance"
+          ]
+        }
+      ]
+    }
   ],
   "response_needed_when": [
     "the member asks for a decision, a read of a draft or a conversation in {q:ask}",
@@ -59,9 +160,9 @@
     "something has waited on a core, a collaborator or a vendor since the last check-in, from {q:blocked} and last week's state",
     "{q:prediction} reports that last week's change-of-plan result happened",
     "a control failed in {q:result}, or the member reads the result as weakening the aim's hypothesis in {q:meaning}",
-    "a planned item slipped two weeks running, or the next milestone moved, from {q:plan}, {q:next} and last week's state",
+    "a planned item slipped two weeks running, or a goal's estimated completion date moved later, from {q:plan}, {q:next} and last week's state",
     "the member could not name the aim a piece of work serves, or the result that would change the plan, in {q:plan} or {q:next}",
     "for the member as a whole, a project got no days this week in {q:days}"
   ],
-  "data_rule": "lab-weekly-report will read the registry, last week's check-in, and the project repository's figures, analysis outputs and data pointers. A result derived from protected health information or controlled-access data goes to Chuck outside Claude."
+  "data_rule": "lab-weekly-report will read the project record, last week's check-in, and the project repository's figures, analysis outputs and data pointers. It will save each week's result in results/ and each new or changed method in methods/, and append any new completion date to the goal's estimates. A result derived from protected health information or controlled-access data goes to Chuck outside Claude."
 }

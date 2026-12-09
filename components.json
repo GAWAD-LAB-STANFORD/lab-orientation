@@ -6,7 +6,7 @@
       "stage": "Orient",
       "tag": "ORIENT",
       "who": "agent",
-      "status": "planned",
+      "status": "built",
       "title": "Meet the lab",
       "lines": [
         "Research programs, CellSeek,",
@@ -16,8 +16,8 @@
       "skills": [
         "lab-orientation"
       ],
-      "existing": "None",
-      "to_build": "lab-orientation will walk a new member through the lab site, the GitHub organization and the working rules."
+      "existing": "lab-orientation in gawad-lab-onboarding 0.1.0, in review before release",
+      "to_build": "Release it to every seat through organization sync."
     },
     {
       "id": "02",
@@ -42,18 +42,18 @@
       "stage": "Project setup",
       "tag": "PROJECTS",
       "who": "agent",
-      "status": "planned",
+      "status": "built",
       "title": "Set up each project",
       "lines": [
-        "Repo from the lab template",
-        "Shared Claude Project",
-        "Entry in your registry"
+        "Repo from the lab template,",
+        "goals with dated estimates,",
+        "methods and results logs"
       ],
       "skills": [
         "lab-project-setup"
       ],
-      "existing": "None",
-      "to_build": "lab-project-setup will create a repo from the lab template, a shared classic Claude Project and a registry entry, once per project."
+      "existing": "lab-project-setup in gawad-lab-onboarding 0.1.0, in review before release. It was tested end to end on a test project.",
+      "to_build": "Release it to every seat through organization sync."
     },
     {
       "id": "04",
@@ -63,15 +63,16 @@
       "status": "partial",
       "title": "Lab marketplace",
       "lines": [
-        "Installed from GitHub today.",
+        "Private repo, two plugins.",
         "Org settings will make the",
         "lab plugins Required."
       ],
       "skills": [
-        "gawad-lab-toolkit 0.1.0"
+        "gawad-lab-toolkit 0.1.0",
+        "gawad-lab-onboarding 0.1.0"
       ],
-      "existing": "Each member installs gawad-lab-toolkit 0.1.0 from the marketplace repo.",
-      "to_build": "Chuck will make the marketplace repo private, sync it in the Gawad Lab organization's settings, and mark the lab plugins Required."
+      "existing": "gawad-lab-toolkit 0.1.0 and gawad-lab-onboarding 0.1.0. The marketplace repository is private.",
+      "to_build": "Chuck will sync the marketplace in the Gawad Lab organization's settings and mark the lab plugins Required."
     }
   ],
   "weekly": [
@@ -205,19 +206,38 @@
   ],
   "registry": {
     "id": "R",
-    "stage": "Project registry",
-    "tag": "PROJECT REGISTRY",
+    "stage": "Project record",
+    "tag": "PROJECT RECORD",
     "who": "agent",
-    "status": "planned",
-    "title": "Project registry",
+    "status": "built",
+    "title": "Project record",
     "lines": [
-      "Each project repo will hold a project.yaml with its aim, next milestone, data pointers and weekly state. lab-registry will list each member's projects.",
-      "Steps 05 to 11 will read it and run once for each project, and a member with two or more projects will send one check-in."
+      "Each project repo holds project.json with the question, the long-term objective",
+      "and the short-term goals, each goal with every dated estimate and why it moved,",
+      "plus dated methods/ and results/ entries. Lab skills find a member's projects by",
+      "the repo topic gawad-lab-project."
     ],
     "skills": [
-      "lab-registry"
+      "gawad-lab-project"
     ],
-    "existing": "None. Each reporting skill handles one project per run today.",
-    "to_build": "We will create a private lab-registry repository with one file per member, and a project.yaml in each project repo."
+    "existing": "lab-project-template, a private template repository, and the gawad-lab-project topic.",
+    "to_build": "Weekly entries in methods/ and results/ written by lab-weekly-report."
+  },
+  "paper": {
+    "id": "12",
+    "stage": "Paper",
+    "tag": "PAPER",
+    "title": "Write the paper",
+    "who": "agent",
+    "status": "planned",
+    "lines": [
+      "Methods and Results drafts",
+      "from the dated entries"
+    ],
+    "skills": [
+      "lab-paper-assembly"
+    ],
+    "existing": "Chuck's discovery-paper and methods-paper writing skills, which are in his Claude account and not in the marketplace.",
+    "to_build": "lab-paper-assembly will draft a paper's Methods and Results from the dated entries in methods/ and results/."
   }
 }
