@@ -243,13 +243,7 @@
       <p>Members run the weekly cycle with the lab's agent skills. A scientist decides what to test and checks what comes back. These rules apply to each analysis and report, whether a person or an agent wrote it.</p>
     </div>
     <ol class="rules">
-      <li><strong>Give every number its source.</strong> Each number comes from a file you read or a command you ran, and the report names that file or command.</li>
-      <li><strong>Compute values from the data.</strong> Scripts read the data files. Label any constant typed into a script, such as a tolerance or a window, as a chosen value.</li>
-      <li><strong>Report a negative result with its denominator and a positive control.</strong> Write "0 of N cells checked", and name the positive control that shows the method detected a known positive.</li>
-      <li><strong>Draw figures in R</strong> from the data files, and open and check each figure before it goes in a report.</li>
-      <li><strong>Tune on a few samples first.</strong> Settle a pipeline on hard cases plus a negative control, then run the full cohort once.</li>
-      <li><strong>A scientist signs off.</strong> A scientist checks each agent result before it is used at the bench, in a paper or in a clinical report.</li>
-      <li><strong>Keep patient data out of prompts.</strong> Protected health information goes only through the Stanford AI API Gateway. NIH notice NOT-OD-25-081 states that putting controlled-access data into public generative AI tools through prompts violates the Data Use Certification. Agents work from accession numbers, study metadata and de-identified summaries.</li>
+{{RULES}}
     </ol>
   </div>
 </section>

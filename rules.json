@@ -1,0 +1,33 @@
+{
+  "_about": "The lab's working rules. build.py renders them on the orientation page. The lab-orientation skill and lab-project-setup read this file from https://raw.githubusercontent.com/GAWAD-LAB-STANFORD/lab-orientation/main/rules.json, so the page, the skills and each new project's CLAUDE.md share one copy.",
+  "rules": [
+    {
+      "lead": "Give every number its source.",
+      "text": "Each number comes from a file you read or a command you ran, and the report names that file or command."
+    },
+    {
+      "lead": "Compute values from the data.",
+      "text": "Scripts read the data files. Label any constant typed into a script, such as a tolerance or a window, as a chosen value."
+    },
+    {
+      "lead": "Report a negative result with its denominator and a positive control.",
+      "text": "Write \"0 of N cells checked\", and name the positive control that shows the method detected a known positive."
+    },
+    {
+      "lead": "Draw figures in R",
+      "text": "from the data files, and open and check each figure before it goes in a report."
+    },
+    {
+      "lead": "Tune on a few samples first.",
+      "text": "Settle a pipeline on hard cases plus a negative control, then run the full cohort once."
+    },
+    {
+      "lead": "A scientist signs off.",
+      "text": "A scientist checks each agent result before it is used at the bench, in a paper or in a clinical report."
+    },
+    {
+      "lead": "Keep patient data out of prompts.",
+      "text": "Protected health information goes only through the Stanford AI API Gateway. NIH notice NOT-OD-25-081 states that putting controlled-access data into public generative AI tools through prompts violates the Data Use Certification. Agents work from accession numbers, study metadata and de-identified summaries."
+    }
+  ]
+}

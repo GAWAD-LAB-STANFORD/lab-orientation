@@ -205,6 +205,10 @@ def legend_chips():
     present = [k for k in ("built", "partial", "planned", "person") if any(c["status"] == k for c in ALL)]
     return "\n".join(f"      <span>{CHIP_HTML[k]} {LEGEND_TEXT[k]}</span>" for k in present)
 
+RULES = json.loads((ROOT / "rules.json").read_text())["rules"]
+def rule_items():
+    return "\n".join(f'      <li><strong>{esc(r["lead"])}</strong> {esc(r["text"])}</li>' for r in RULES)
+
 n_proj_q = sum(len(g["questions"]) for g in CHECKIN["groups"] if g["scope"] == "project")
 n_mem_q = sum(len(g["questions"]) for g in CHECKIN["groups"] if g["scope"] == "member")
 
@@ -216,6 +220,7 @@ page = (page.replace("{{SCHEMATIC}}", schematic())
             .replace("{{RESPONSES}}", response_cards())
             .replace("{{QUESTION_ROWS}}", question_rows())
             .replace("{{FLAGS}}", flag_items())
+            .replace("{{RULES}}", rule_items())
             .replace("{{DATA_RULE}}", esc(CHECKIN["data_rule"]))
             .replace("{{N_QUESTIONS}}", words(len(QUESTIONS)))
             .replace("{{N_PROJECT_Q}}", words(n_proj_q))
