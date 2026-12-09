@@ -118,15 +118,15 @@
       "status": "planned",
       "title": "Find public data",
       "lines": [
-        "Archived datasets that test",
-        "or extend the question,",
-        "with accession numbers"
+        "Archives that test or extend",
+        "the question. Controlled data",
+        "need a request Chuck signs"
       ],
       "skills": [
         "lab-dataset-finder"
       ],
-      "existing": "None",
-      "to_build": "lab-dataset-finder searches public archives for data that tests or extends the project question and records each accession."
+      "existing": "Claude Science plugins query GEO, ArrayExpress, MGnify, cBioPortal and gnomAD. No lab skill covers dataset search.",
+      "to_build": "lab-dataset-finder searches by access tier and records each accession. For controlled data, the member files the request and Chuck signs off."
     },
     {
       "id": "08",
@@ -149,38 +149,38 @@
     },
     {
       "id": "09",
-      "stage": "Weekly report",
-      "tag": "REPORT",
+      "stage": "Weekly check-in",
+      "tag": "CHECK-IN",
       "who": "agent",
-      "status": "built",
-      "title": "Weekly report to Chuck",
+      "status": "partial",
+      "title": "Weekly check-in",
       "lines": [
-        "One concise report per member,",
-        "a section per project, and a",
-        "source for every number"
+        "Asks each member, for each",
+        "project, what Chuck needs to",
+        "respond. Writes one report."
       ],
       "skills": [
         "lab-schedule, lab-week-log",
         "+ lab-weekly-report"
       ],
-      "existing": "lab-schedule, lab-week-log and lab-results-report each write a weekly or results report",
-      "to_build": "lab-weekly-report merges them into one report per member with a section for each project."
+      "existing": "lab-schedule, lab-week-log and lab-results-report each ask part of the check-in, one project per run",
+      "to_build": "lab-weekly-report asks the {{N_QUESTIONS}} check-in questions for every project in the registry and writes one report per member."
     },
     {
       "id": "10",
-      "stage": "Review",
-      "tag": "REVIEW",
+      "stage": "Response",
+      "tag": "RESPONSE",
       "who": "person",
       "status": "person",
-      "title": "Chuck reads and decides",
+      "title": "Chuck responds",
       "lines": [
-        "Continue, change course or",
-        "stop, for each project, and",
-        "answers the open asks"
+        "Continue, change course, stop,",
+        "unblock or meet, for each",
+        "project. Saved to its state."
       ],
       "skills": [],
       "existing": "Done by Chuck",
-      "to_build": "None. This step stays with a person."
+      "to_build": "The skill records each response in the project's state."
     },
     {
       "id": "11",
@@ -190,15 +190,15 @@
       "status": "built",
       "title": "Plan next week",
       "lines": [
-        "Tasks for each project, and",
-        "the result that would change",
-        "the plan"
+        "Starts from Chuck's response:",
+        "tasks for each project and the",
+        "result that would change them"
       ],
       "skills": [
         "lab-schedule, lab-week-log"
       ],
       "existing": "lab-schedule (goals, milestones, tasks) and lab-week-log (day-by-day plan)",
-      "to_build": "Folded into lab-weekly-report."
+      "to_build": "Folded into lab-weekly-report, which opens next week's check-in by reading Chuck's response back."
     }
   ],
   "registry": {

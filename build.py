@@ -139,15 +139,49 @@ def skill_rows():
     rows = []
     for c in DATA["week_one"] + DATA["weekly"] + [DATA["registry"]]:
         rows.append(f'<tr><td><strong>{esc(c["id"])}</strong> {esc(c["stage"])}</td><td>{chip_html(c["status"])}</td>'
-                    f'<td>{esc(c["existing"])}</td><td>{esc(c["to_build"])}</td></tr>')
+                    f'<td>{esc(c["existing"])}</td><td>{esc(c["to_build"]).replace("{{N_QUESTIONS}}", words(len(QUESTIONS)))}</td></tr>')
     return "\n".join(rows)
+
+CHECKIN = json.loads((ROOT / "checkin.json").read_text())
+QUESTIONS = [q for g in CHECKIN["groups"] for q in g["questions"]]
+LABEL = {r["key"]: r["label"] for r in CHECKIN["responses"]}
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
+def words(n): return WORDS[n] if n < len(WORDS) else str(n)
+
+def response_cards():
+    out = []
+    for r in CHECKIN["responses"]:
+        scope = "for each project" if r["scope"] == "project" else "across a member's projects"
+        out.append(f'<div class="resp resp-{esc(r["key"])}"><h4>{esc(r["label"])}</h4>'
+                   f'<p class="muted">{scope}</p><p>{esc(r["effect"])}</p></div>')
+    return "\n".join(out)
+
+def question_rows():
+    rows = []
+    for g in CHECKIN["groups"]:
+        scope = "asked once per member" if g["scope"] == "member" else "asked for each project"
+        rows.append(f'<tr class="grp"><td colspan="3">{esc(g["name"])} <span class="muted">· {scope}</span></td></tr>')
+        for q in g["questions"]:
+            tags = " ".join(f'<span class="rtag rtag-{k}">{esc(LABEL[k])}</span>' for k in q["informs"])
+            rows.append(f'<tr><td class="qn">{q["n"]}</td><td>{esc(q["ask"])}</td><td>{tags}</td></tr>')
+    return "\n".join(rows)
+
+def flag_items():
+    return "\n".join(f"<li>{esc(f)}</li>" for f in CHECKIN["response_needed_when"])
 
 page = (ROOT / "src" / "index.html").read_text()
 page = (page.replace("{{SCHEMATIC}}", schematic())
             .replace("{{SKILL_ROWS}}", skill_rows())
+            .replace("{{RESPONSES}}", response_cards())
+            .replace("{{QUESTION_ROWS}}", question_rows())
+            .replace("{{FLAGS}}", flag_items())
+            .replace("{{N_QUESTIONS}}", words(len(QUESTIONS)))
+            .replace("{{N_RESPONSES}}", words(len(CHECKIN["responses"])))
             .replace("{{UPDATED}}", datetime.date.today().strftime("%-d %B %Y")))
 (ROOT / "docs" / "index.html").write_text(page)
 counts = {}
 for c in DATA["week_one"] + DATA["weekly"] + [DATA["registry"]]:
     counts[c["status"]] = counts.get(c["status"], 0) + 1
-print("wrote docs/index.html", counts)
+left = [t for t in ("{{", "}}") if t in page]
+if left: raise SystemExit(f"unfilled placeholder in docs/index.html: {left}")
+print("wrote docs/index.html", counts, "questions:", len(QUESTIONS), "responses:", len(CHECKIN["responses"]))

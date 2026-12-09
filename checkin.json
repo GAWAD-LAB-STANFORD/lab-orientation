@@ -1,0 +1,57 @@
+{
+  "_about": "The weekly check-in, designed backward from Chuck's response. build.py renders the responses and questions on the orientation page. The planned lab-weekly-report skill will ask these same questions, so this file is the single source for both. Draft for Chuck to set.",
+  "responses": [
+    {"key": "continue", "label": "Continue", "scope": "project",
+     "effect": "Next week's plan stands as the member wrote it."},
+    {"key": "change", "label": "Change course", "scope": "project",
+     "effect": "Chuck names the change, and it becomes the first item in next week's plan."},
+    {"key": "stop", "label": "Stop", "scope": "project",
+     "effect": "The project closes in the registry, and its time moves to the member's other projects."},
+    {"key": "unblock", "label": "Unblock", "scope": "project",
+     "effect": "Chuck approves an order, a sequencing run or a data access request, or makes an introduction."},
+    {"key": "meet", "label": "Meet", "scope": "project",
+     "effect": "The question needs a conversation, and Chuck and the member meet before the next check-in."},
+    {"key": "rebalance", "label": "Shift time", "scope": "member",
+     "effect": "Chuck moves days between a member's projects for the coming week."}
+  ],
+  "groups": [
+    {"name": "Last week's plan", "scope": "project", "questions": [
+      {"n": 1, "ask": "Which planned items got done, which slipped and which were dropped? For each slip, give the reason and the new date.",
+       "informs": ["continue", "change"]},
+      {"n": 2, "ask": "Last week you wrote down the result that would change your plan. Did it happen?",
+       "informs": ["change", "stop"]}
+    ]},
+    {"name": "This week's result", "scope": "project", "questions": [
+      {"n": 3, "ask": "What is the headline result? Give the figure, and each number with the file or command it came from.",
+       "informs": ["continue", "change", "stop"]},
+      {"n": 4, "ask": "What is the denominator, and did the positive and negative controls behave as expected?",
+       "informs": ["continue", "change"]},
+      {"n": 5, "ask": "How firm is the result: solid, suggestive, or in need of a repeat? What would a skeptic say?",
+       "informs": ["continue", "change", "meet"]}
+    ]},
+    {"name": "What you need", "scope": "project", "questions": [
+      {"n": 6, "ask": "Is there a decision for Chuck? Give the options, your recommendation and the date you need an answer by.",
+       "informs": ["change", "stop", "meet"]},
+      {"n": 7, "ask": "What is blocked or waiting, and on whom? Include orders, sequencing runs, samples and cluster time, each with its date.",
+       "informs": ["unblock"]},
+      {"n": 8, "ask": "Which public datasets did you use or request? Give the accession, the repository, the access tier and whether an access request is pending.",
+       "informs": ["unblock"]}
+    ]},
+    {"name": "Next week", "scope": "project", "questions": [
+      {"n": 9, "ask": "What are next week's one to three goals, and which aim does each serve?",
+       "informs": ["continue", "change"]},
+      {"n": 10, "ask": "What result next week would tell you to stop or change course?",
+       "informs": ["change", "stop"]}
+    ]},
+    {"name": "Across your projects", "scope": "member", "questions": [
+      {"n": 11, "ask": "How many days went to each of your projects this week?",
+       "informs": ["rebalance"]}
+    ]}
+  ],
+  "response_needed_when": [
+    "the member asks Chuck for a decision (question 6)",
+    "something waits on Chuck, including a controlled-access data request (questions 7 and 8)",
+    "last week's change-of-plan result happened (question 2)",
+    "the same planned item slipped two weeks running (question 1 and last week's state)"
+  ]
+}

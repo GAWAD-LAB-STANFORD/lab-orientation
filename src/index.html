@@ -24,6 +24,7 @@
       <li><a href="#schematic">Schematic</a></li>
       <li><a href="#week-one">Week one</a></li>
       <li><a href="#weekly">Every week</a></li>
+      <li><a href="#checkin">Check-in</a></li>
       <li><a href="#skills">Skill map</a></li>
       <li><a href="#rules">Working rules</a></li>
       <li><a href="#build">Build plan</a></li>
@@ -38,7 +39,7 @@
   <div class="container">
     <span class="eyebrow">Lab orientation</span>
     <h1>Welcome to the Gawad <em class="accent">Lab</em></h1>
-    <p class="lede">This site takes a new member through the lab's research, its GitHub organization and its Claude workspace. It then lays out the weekly cycle that each project runs on, from reading the field to the report Chuck reads each week.</p>
+    <p class="lede">This site takes a new member through the lab's research, its GitHub organization and its Claude workspace. It then lays out the weekly cycle that each project runs on, from reading the field to the weekly check-in that Chuck responds to.</p>
     <div class="status-note">
       <span><strong>Working schematic.</strong> Steps marked <span class="chip chip-planned">Planned</span> have no code yet. We will build them in the order under <a href="#build">Build plan</a>.</span>
       <span class="muted">Updated {{UPDATED}}</span>
@@ -92,7 +93,7 @@
         <ul>
           <li><strong>GitHub.</strong> Send Chuck your GitHub username and he adds you to <a href="https://github.com/GAWAD-LAB-STANFORD">GAWAD-LAB-STANFORD</a>.</li>
           <li><strong>Claude.</strong> Chuck adds your Stanford email to the Gawad Lab organization in Claude.</li>
-          <li><strong>Sherlock.</strong> Stanford's research cluster, where the lab's sequencing pipelines run.</li>
+          <li><strong>Sherlock.</strong> Stanford's research cluster, where the lab's sequencing pipelines run. Chuck sponsors the account.</li>
         </ul>
       </article>
       <article class="card planned">
@@ -121,7 +122,7 @@
     <div class="section-head">
       <span class="eyebrow">Every week</span>
       <h2>One cycle per <em class="accent">project</em></h2>
-      <p>Each project runs steps 05 to 11 every week. A member with two projects runs the cycle twice and still sends Chuck one report, with a section for each project.</p>
+      <p>Each project runs steps 05 to 11 every week. A member with two projects runs the cycle twice and still sends Chuck one check-in, with a section for each project.</p>
     </div>
     <div class="cards">
       <article class="card">
@@ -137,7 +138,12 @@
       <article class="card planned">
         <div class="k"><span>07 · Data</span><span class="chip chip-planned">Planned</span></div>
         <h3>Find public data</h3>
-        <p>Search the public archives for datasets that test or extend the question before generating new data. Record each accession, its access tier and what it holds.</p>
+        <p>Search the public archives for datasets that test or extend the question before generating new data. Start from the lab's own deposits, such as the AML project SCPCP000007 in the ALSF Single-cell Pediatric Cancer Atlas. Record each accession and its access tier.</p>
+        <ul>
+          <li><strong>Agent can query now.</strong> GEO, ArrayExpress, MGnify, cBioPortal and gnomAD, through the Claude Science plugins.</li>
+          <li><strong>Open, no lab plugin yet.</strong> CZ CELLxGENE, the Human Cell Atlas, open GDC files, ENA, Zenodo.</li>
+          <li><strong>Controlled access.</strong> dbGaP (TARGET), EGA, St. Jude Cloud, SMaHT, the NIMH Data Archive. The member files the request and Chuck signs off. Agents work from accession numbers and study metadata only.</li>
+        </ul>
       </article>
       <article class="card">
         <div class="k"><span>08 · Analyze</span><span class="chip chip-partial">Partial</span></div>
@@ -146,32 +152,63 @@
       </article>
     </div>
 
+  </div>
+</section>
+
+<section class="section section-alt" id="checkin">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The weekly check-in</span>
+      <h2>Ask for what Chuck needs to <em class="accent">respond</em></h2>
+      <p>Chuck gives one of {{N_RESPONSES}} responses each week. Five apply to each project and one to the member's projects as a whole. The check-in asks each member the {{N_QUESTIONS}} questions below, and each question is there because one of those responses depends on it. <span class="chip chip-planned">Draft for Chuck to set</span></p>
+    </div>
+
+    <div class="resp-grid">
+{{RESPONSES}}
+    </div>
+
+    <h3 style="margin-top:2.25rem">The questions</h3>
+    <p class="muted" style="max-width:80ch">The skill fills what it can from the registry, last week's check-in and the member's data files, then asks only what is missing, two to four questions at a time. An answer the member cannot give is reported as missing. The check-in carries no patient identifiers and no controlled-access data.</p>
+    <div class="table-wrap">
+      <table class="qtable">
+        <thead><tr><th>#</th><th>The skill asks</th><th>Lets Chuck decide</th></tr></thead>
+        <tbody>
+{{QUESTION_ROWS}}
+        </tbody>
+      </table>
+    </div>
+
     <div class="report" style="margin-top:2.5rem">
       <div>
-        <h3>The weekly report <span class="chip chip-built">Built</span> <span class="chip chip-planned">Merge planned</span></h3>
-        <p class="muted">Draft format for Chuck to set.</p>
-        <p>Three lab skills write weekly or results reports today: <code>lab-schedule</code>, <code>lab-week-log</code> and <code>lab-results-report</code>. We will merge them into <code>lab-weekly-report</code>. It will read the member's registry and write one report with a section for each project.</p>
-        <p>Every number in the report names the file or the command it came from. A result of zero carries its denominator and a positive control. Chuck reads the report, then decides for each project whether to continue, change course or stop. The member's plan for next week starts from his answer.</p>
+        <h3>When a project needs a response</h3>
+        <p>The skill marks a project <span class="rtag rtag-flag">Response needed</span> when</p>
+        <ul class="flags">
+{{FLAGS}}
+        </ul>
+        <p>Every other project is marked FYI, and Continue is its default. Chuck's response goes into the project's state, and next week's check-in opens by reading it back to the member.</p>
+        <p>Three lab skills ask parts of this today: <code>lab-schedule</code>, <code>lab-week-log</code> and <code>lab-results-report</code>. We will merge them into <code>lab-weekly-report</code>, which reads this question set from <code>checkin.json</code> in this repository.</p>
       </div>
-      <div class="report-page" aria-label="Example layout of the weekly report">
+      <div class="report-page" aria-label="Example layout of the weekly check-in report">
         <div class="meta">
           <b>Member</b><span>Name, role</span>
           <b>Week of</b><span>date</span>
-          <b>Projects</b><span>1 to N, from the registry</span>
+          <b>Days per project</b><span>A: 3 · B: 2 (question 11)</span>
         </div>
         <div class="proj">
-          <h4>Project A · status</h4>
+          <h4>Project A <span class="rtag rtag-flag">Response needed</span></h4>
           <ol>
-            <li>What I did, and why</li>
-            <li>Key result: one figure, numbers with their source files</li>
-            <li>What it means</li>
-            <li>Decision I need from Chuck</li>
-            <li>Next week: tasks, and the result that would change the plan</li>
+            <li>Last week's plan: done, slipped, dropped</li>
+            <li>Result: figure, numbers with source files, controls</li>
+            <li>Decision for Chuck: options, recommendation, date</li>
+            <li>Waiting on: orders, runs, data access</li>
+            <li>Next week: goals, and the result that would change them</li>
           </ol>
+          <p class="respline">Chuck: <span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-unblock">Unblock</span> <span class="rtag rtag-meet">Meet</span></p>
         </div>
         <div class="proj">
-          <h4>Project B · status</h4>
+          <h4>Project B <span class="rtag">FYI</span></h4>
           <ol><li>Same five parts</li></ol>
+          <p class="respline">Chuck: <span class="rtag rtag-continue">Continue</span> (default)</p>
         </div>
       </div>
     </div>
@@ -210,6 +247,7 @@
       <li><strong>Figures are drawn in R</strong> from the data files, and every figure is opened and checked before it goes in a report.</li>
       <li><strong>Tune on a few samples first.</strong> Settle a pipeline on hard cases plus a negative control, then run the full cohort once.</li>
       <li><strong>A person signs off.</strong> Nothing leaves the lab, for the bench, a paper or the clinic, until a scientist has checked it.</li>
+      <li><strong>Patient data stay out of prompts.</strong> Stanford does not approve Claude for protected health information, and NIH bars sending controlled-access data to generative AI tools. Agents work from accession numbers, study metadata and de-identified summaries.</li>
     </ol>
   </div>
 </section>

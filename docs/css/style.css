@@ -147,3 +147,27 @@ td code { white-space: nowrap; }
 .site-footer a:hover { color: #fff; }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; align-items: center; }
 .footer-row img { height: 44px; width: auto; background: #fff; padding: 5px 9px; border-radius: 8px; }
+
+/* ---------- Weekly check-in ---------- */
+.resp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .9rem; }
+.resp { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--amber); border-radius: var(--radius-sm); padding: .9rem 1rem .8rem; }
+.resp h4 { font-family: var(--future); font-size: 1.02rem; margin: 0; }
+.resp p { font-size: .92rem; color: var(--ink-soft); margin: .3rem 0 0; }
+.resp p.muted { font-size: .8rem; color: var(--muted); margin-top: .1rem; }
+.resp-rebalance { border-top-color: var(--primary-light); }
+.rtag { display: inline-block; font-family: var(--future); font-size: .72rem; font-weight: 700; letter-spacing: .06em; padding: .12rem .5rem; margin: .1rem .15rem .1rem 0; border-radius: 6px; background: var(--bg); color: var(--ink-soft); border: 1px solid var(--border); white-space: nowrap; }
+.rtag-continue { background: #E9F3EC; border-color: #A9CDB3; color: #2D5B3A; }
+.rtag-change { background: var(--amber-tint); border-color: #F3C774; color: #8A5A00; }
+.rtag-stop { background: #F8E8E8; border-color: #D9A3A3; color: var(--cardinal); }
+.rtag-unblock { background: var(--primary-tint); border-color: #A9C4CF; color: var(--primary); }
+.rtag-meet { background: #EFEBF6; border-color: #C4B8DC; color: #4F3F78; }
+.rtag-rebalance { background: #fff; border-color: var(--primary-light); color: var(--primary); }
+.rtag-flag { background: var(--cardinal); border-color: var(--cardinal); color: #fff; }
+.qtable td.qn { font-family: var(--future); font-weight: 700; color: var(--cardinal); width: 2.5rem; }
+.qtable tr.grp td { background: var(--bg); font-family: var(--future); font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); padding-top: .65rem; padding-bottom: .55rem; }
+.qtable tr.grp td .muted { text-transform: none; letter-spacing: 0; font-weight: 500; font-family: var(--font); }
+.qtable td:last-child { min-width: 210px; }
+.flags { margin: .2rem 0 1rem; padding-left: 1.2rem; color: var(--ink-soft); }
+.flags li { margin: .3rem 0; }
+.report-page .respline { margin: .7rem 0 0; font-size: .88rem; color: var(--muted); }
+.report-page h4 .rtag { margin-left: .4rem; vertical-align: 1px; }
