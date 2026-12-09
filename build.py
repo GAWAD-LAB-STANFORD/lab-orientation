@@ -3,12 +3,12 @@
 
     python3 build.py        # writes docs/index.html
 
-The schematic and the skill-map table are both drawn from components.json, so a
-step's status is set in one place. src/index.html holds the page text, with
-{{SCHEMATIC}} and {{SKILL_ROWS}} where the generated parts go. GitHub Pages
-serves docs/ from the main branch.
+The schematic and the skill-map table are drawn from components.json, and the
+weekly check-in from checkin.json. src/index.html holds the page text, with
+{{PLACEHOLDERS}} where the generated parts go and {q:key} wherever the text names
+a check-in question by number. GitHub Pages serves docs/ from the main branch.
 """
-import html, json, datetime
+import html, json, datetime, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -57,15 +57,19 @@ def box(c, x, y, w, h=H):
     out.append("</g>")
     return "".join(out)
 
+def schematic_desc():
+    """Screen-reader description, built from the box titles so it cannot go stale."""
+    week = ", ".join(c["title"].lower() for c in DATA["week_one"])
+    cycle = ", ".join(c["title"].lower() for c in DATA["weekly"])
+    return (f"In week one a new member works through {week}. Every week, each project then runs through {cycle}, "
+            f"and returns to the first weekly step. A project registry under the cycle lets steps 05 to 11 run once for each project.")
+
 def schematic():
     W1, W7 = DATA["week_one"], {c["id"]: c for c in DATA["weekly"]}
     mid = lambda y: y + H // 2
     s = [f'<svg viewBox="0 0 1216 {VB_H}" role="img" aria-labelledby="sch-title sch-desc" xmlns="http://www.w3.org/2000/svg">',
          '<title id="sch-title">Gawad Lab onboarding and weekly research cycle</title>',
-         '<desc id="sch-desc">Week one: meet the lab, join the lab spaces, set up each project, receive the lab marketplace. '
-         'Then every week, for each project: read the field, design experiments, find public data, analyze and graph, '
-         'weekly report to Chuck, Chuck reads and decides, plan next week, and back to reading. A project registry under the '
-         'cycle lets every step run once per project.</desc>',
+         f'<desc id="sch-desc">{esc(schematic_desc())}</desc>',
          """<defs>
   <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4D7A8E"/></marker>
   <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F6A30C"/></marker>
@@ -108,7 +112,7 @@ def schematic():
         s.append(box(W7[cid], x, Y2, W))
     for x in XS[:-1]:
         s.append(f'<path class="fb" d="M{x+W} {mid(Y2)} H{x+W+32}"/>')
-    # Bottom row, right to left: 09 report, 10 review, 11 plan
+    # Bottom row, right to left: 09 check-in, 10 response, 11 plan
     s.append(f'<path class="fb" d="M{right_mid} {Y2+H} V{Y3-8}"/>')
     s.append(box(W7["09"], 824, Y3, 368))
     s.append(box(W7["10"], 424, Y3, 360))
@@ -129,29 +133,49 @@ def schematic():
     s.append("</svg>")
     return "\n".join(s)
 
-def chip_html(status):
-    return {"built": '<span class="chip chip-built">Built</span>',
-            "partial": '<span class="chip chip-partial">Partial</span>',
-            "planned": '<span class="chip chip-planned">Planned</span>',
-            "person": '<span class="chip chip-human">Person</span>'}[status]
+CHIP_HTML = {"built": '<span class="chip chip-built">Built</span>',
+             "partial": '<span class="chip chip-partial">Partial</span>',
+             "planned": '<span class="chip chip-planned">Planned</span>',
+             "person": '<span class="chip chip-human">Chuck</span>'}
+LEGEND_TEXT = {"built": "skill exists in the lab", "partial": "covered in part by existing skills",
+               "planned": "to be built", "person": "done by Chuck"}
+ALL = DATA["week_one"] + DATA["weekly"] + [DATA["registry"]]
 
-def skill_rows():
-    rows = []
-    for c in DATA["week_one"] + DATA["weekly"] + [DATA["registry"]]:
-        rows.append(f'<tr><td><strong>{esc(c["id"])}</strong> {esc(c["stage"])}</td><td>{chip_html(c["status"])}</td>'
-                    f'<td>{esc(c["existing"])}</td><td>{esc(c["to_build"]).replace("{{N_QUESTIONS}}", words(len(QUESTIONS)))}</td></tr>')
-    return "\n".join(rows)
-
+# ---------- Weekly check-in ----------
 CHECKIN = json.loads((ROOT / "checkin.json").read_text())
 QUESTIONS = [q for g in CHECKIN["groups"] for q in g["questions"]]
+for i, q in enumerate(QUESTIONS, 1):          # numbers follow the order in checkin.json
+    q["n"] = i
+QNUM = {q["key"]: q["n"] for q in QUESTIONS}
 LABEL = {r["key"]: r["label"] for r in CHECKIN["responses"]}
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 def words(n): return WORDS[n] if n < len(WORDS) else str(n)
 
+def resolve(text):
+    """Replace {q:key} with 'question N'. An unknown key stops the build."""
+    def sub(m):
+        if m.group(1) not in QNUM:
+            raise SystemExit(f"checkin reference to unknown question key: {m.group(1)}")
+        return f"question {QNUM[m.group(1)]}"
+    return re.sub(r"\{q:(\w+)\}", sub, text)
+
+def join_or(items):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " or " + items[-1]
+
+def response_sentence():
+    d = [r["label"] for r in CHECKIN["responses"] if r["kind"] == "direction"]
+    a = [r["label"] for r in CHECKIN["responses"] if r["kind"] == "action"]
+    m = [r["label"] for r in CHECKIN["responses"] if r["kind"] == "member"]
+    out = f"For each project Chuck chooses {join_or(d)}, and adds {join_or(a)} when the project needs either."
+    if m:
+        out += f" {join_or(m)} applies to a member's projects as a whole."
+    return out
+
 def response_cards():
     out = []
     for r in CHECKIN["responses"]:
-        scope = "for each project" if r["scope"] == "project" else "across a member's projects"
+        scope = {"direction": "for each project", "action": "for each project, added to a direction",
+                 "member": "across a member's projects"}[r["kind"]]
         out.append(f'<div class="resp resp-{esc(r["key"])}"><h4>{esc(r["label"])}</h4>'
                    f'<p class="muted">{scope}</p><p>{esc(r["effect"])}</p></div>')
     return "\n".join(out)
@@ -163,25 +187,46 @@ def question_rows():
         rows.append(f'<tr class="grp"><td colspan="3">{esc(g["name"])} <span class="muted">· {scope}</span></td></tr>')
         for q in g["questions"]:
             tags = " ".join(f'<span class="rtag rtag-{k}">{esc(LABEL[k])}</span>' for k in q["informs"])
-            rows.append(f'<tr><td class="qn">{q["n"]}</td><td>{esc(q["ask"])}</td><td>{tags}</td></tr>')
+            cond = f' <span class="muted">Asked only if {esc(resolve(q["ask_if"]))}.</span>' if q.get("ask_if") else ""
+            rows.append(f'<tr><td class="qn">{q["n"]}</td><td>{esc(resolve(q["ask"]))}{cond}</td><td>{tags}</td></tr>')
     return "\n".join(rows)
 
 def flag_items():
-    return "\n".join(f"<li>{esc(f)}</li>" for f in CHECKIN["response_needed_when"])
+    return "\n".join(f"<li>{esc(resolve(f))}</li>" for f in CHECKIN["response_needed_when"])
+
+def skill_rows():
+    rows = []
+    for c in ALL:
+        rows.append(f'<tr><td><strong>{esc(c["id"])}</strong> {esc(c["title"])}</td><td>{CHIP_HTML[c["status"]]}</td>'
+                    f'<td>{esc(c["existing"])}</td><td>{esc(c["to_build"])}</td></tr>')
+    return "\n".join(rows)
+
+def legend_chips():
+    present = [k for k in ("built", "partial", "planned", "person") if any(c["status"] == k for c in ALL)]
+    return "\n".join(f"      <span>{CHIP_HTML[k]} {LEGEND_TEXT[k]}</span>" for k in present)
+
+n_proj_q = sum(len(g["questions"]) for g in CHECKIN["groups"] if g["scope"] == "project")
+n_mem_q = sum(len(g["questions"]) for g in CHECKIN["groups"] if g["scope"] == "member")
 
 page = (ROOT / "src" / "index.html").read_text()
 page = (page.replace("{{SCHEMATIC}}", schematic())
             .replace("{{SKILL_ROWS}}", skill_rows())
+            .replace("{{LEGEND}}", legend_chips())
+            .replace("{{RESPONSE_SENTENCE}}", response_sentence())
             .replace("{{RESPONSES}}", response_cards())
             .replace("{{QUESTION_ROWS}}", question_rows())
             .replace("{{FLAGS}}", flag_items())
+            .replace("{{DATA_RULE}}", esc(CHECKIN["data_rule"]))
             .replace("{{N_QUESTIONS}}", words(len(QUESTIONS)))
-            .replace("{{N_RESPONSES}}", words(len(CHECKIN["responses"])))
+            .replace("{{N_PROJECT_Q}}", words(n_proj_q))
+            .replace("{{N_MEMBER_Q}}", words(n_mem_q))
             .replace("{{UPDATED}}", datetime.date.today().strftime("%-d %B %Y")))
+page = resolve(page)
+left = [t for t in ("{{", "}}", "{q:") if t in page]
+if left: raise SystemExit(f"unfilled placeholder in docs/index.html: {left}")
 (ROOT / "docs" / "index.html").write_text(page)
 counts = {}
-for c in DATA["week_one"] + DATA["weekly"] + [DATA["registry"]]:
+for c in ALL:
     counts[c["status"]] = counts.get(c["status"], 0) + 1
-left = [t for t in ("{{", "}}") if t in page]
-if left: raise SystemExit(f"unfilled placeholder in docs/index.html: {left}")
-print("wrote docs/index.html", counts, "questions:", len(QUESTIONS), "responses:", len(CHECKIN["responses"]))
+print("wrote docs/index.html", counts, "questions:", len(QUESTIONS), f"({n_proj_q} per project, {n_mem_q} per member)",
+      "responses:", len(CHECKIN["responses"]))

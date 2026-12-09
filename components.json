@@ -17,7 +17,7 @@
         "lab-orientation"
       ],
       "existing": "None",
-      "to_build": "lab-orientation walks a new member through the lab site, the GitHub organization and the working rules."
+      "to_build": "lab-orientation will walk a new member through the lab site, the GitHub organization and the working rules."
     },
     {
       "id": "02",
@@ -35,7 +35,7 @@
         "added by Chuck"
       ],
       "existing": "Done by hand",
-      "to_build": "A checklist inside lab-orientation that confirms each account works."
+      "to_build": "lab-orientation will include a checklist that confirms each account works."
     },
     {
       "id": "03",
@@ -53,7 +53,7 @@
         "lab-project-setup"
       ],
       "existing": "None",
-      "to_build": "lab-project-setup creates a repo from the lab template, a shared Claude Project and a registry entry, once per project."
+      "to_build": "lab-project-setup will create a repo from the lab template, a shared classic Claude Project and a registry entry, once per project."
     },
     {
       "id": "04",
@@ -63,14 +63,15 @@
       "status": "partial",
       "title": "Lab marketplace",
       "lines": [
-        "Lab plugins on every seat",
-        "through Claude org settings"
+        "Installed from GitHub today.",
+        "Org settings will make the",
+        "lab plugins Required."
       ],
       "skills": [
         "gawad-lab-toolkit 0.1.0"
       ],
-      "existing": "gawad-lab-toolkit 0.1.0, installed by each member from the marketplace repo",
-      "to_build": "Sync the marketplace from GitHub in the Claude organization settings and mark the lab plugins Required."
+      "existing": "Each member installs gawad-lab-toolkit 0.1.0 from the marketplace repo.",
+      "to_build": "Make the marketplace repo private, sync it in the Claude organization's settings, and mark the lab plugins Required."
     }
   ],
   "weekly": [
@@ -90,7 +91,7 @@
         "+ lab-literature"
       ],
       "existing": "lab-brainstorm searches the literature for the background of a proposal",
-      "to_build": "lab-literature keeps reading notes for each project and adds to them each week."
+      "to_build": "lab-literature will keep reading notes for each project and add to them each week."
     },
     {
       "id": "06",
@@ -104,11 +105,12 @@
         "sample size, lead times"
       ],
       "skills": [
-        "lab-protocol, lab-schedule",
+        "lab-brainstorm, lab-protocol,",
+        "lab-schedule",
         "+ lab-experiment-design"
       ],
       "existing": "lab-brainstorm (hypothesis, aims), lab-protocol (procedure, QC), lab-schedule (checks controls and lead times)",
-      "to_build": "lab-experiment-design writes one design per experiment, with controls and a sample-size calculation."
+      "to_build": "lab-experiment-design will write one design per experiment, with controls and a sample-size calculation."
     },
     {
       "id": "07",
@@ -119,14 +121,14 @@
       "title": "Find public data",
       "lines": [
         "Archives that test or extend",
-        "the question. Controlled data",
-        "need a request Chuck signs"
+        "the question, with accessions.",
+        "Controlled data need Chuck."
       ],
       "skills": [
         "lab-dataset-finder"
       ],
-      "existing": "Claude Science plugins query GEO, ArrayExpress, MGnify, cBioPortal and gnomAD. No lab skill covers dataset search.",
-      "to_build": "lab-dataset-finder searches by access tier and records each accession. For controlled data, the member files the request and Chuck signs off."
+      "existing": "The Claude Science plugins reach GEO, ArrayExpress, MGnify, cBioPortal and gnomAD once installed. No lab skill covers dataset search.",
+      "to_build": "lab-dataset-finder will search by access tier and record each accession in the project's data folder. For dbGaP data, Chuck submits the access request and lists the member on it."
     },
     {
       "id": "08",
@@ -142,10 +144,10 @@
       ],
       "skills": [
         "lab-week-log (R figures)",
-        "+ pipeline skills"
+        "+ lab-pipelines"
       ],
-      "existing": "lab-week-log writes and runs R figures, the SH800 skills cover flow cytometry",
-      "to_build": "Skills that run the lab's Sherlock pipelines and read their outputs back into R."
+      "existing": "lab-week-log writes and runs R figures, and the SH800 skills cover flow cytometry. Neither is in the lab marketplace yet.",
+      "to_build": "lab-pipelines will submit the lab's Sherlock pipelines and read their outputs back into R."
     },
     {
       "id": "09",
@@ -155,16 +157,16 @@
       "status": "partial",
       "title": "Weekly check-in",
       "lines": [
-        "Asks each member, for each",
-        "project, what Chuck needs to",
-        "respond. Writes one report."
+        "Will ask each member, for each project,",
+        "what Chuck needs to respond."
       ],
       "skills": [
-        "lab-schedule, lab-week-log",
+        "lab-schedule, lab-week-log,",
+        "lab-results-report",
         "+ lab-weekly-report"
       ],
-      "existing": "lab-schedule, lab-week-log and lab-results-report each ask part of the check-in, one project per run",
-      "to_build": "lab-weekly-report asks the {{N_QUESTIONS}} check-in questions for every project in the registry and writes one report per member."
+      "existing": "lab-schedule and lab-results-report in the toolkit, and lab-week-log in Chuck's account, each ask part of the check-in, one project per run. lab-schedule draws its figures in Python.",
+      "to_build": "lab-weekly-report will ask the {{N_QUESTIONS}} check-in questions for every project in the registry and write one check-in per member, with figures drawn in R."
     },
     {
       "id": "10",
@@ -174,31 +176,31 @@
       "status": "person",
       "title": "Chuck responds",
       "lines": [
-        "Continue, change course, stop,",
-        "unblock or meet, for each",
-        "project. Saved to its state."
+        "Continue, change course or",
+        "stop, plus unblock or meet,",
+        "and shift time across projects"
       ],
       "skills": [],
       "existing": "Done by Chuck",
-      "to_build": "The skill records each response in the project's state."
+      "to_build": "lab-weekly-report will record each response in the project's state."
     },
     {
       "id": "11",
       "stage": "Next-week plan",
       "tag": "PLAN",
       "who": "agent",
-      "status": "built",
+      "status": "partial",
       "title": "Plan next week",
       "lines": [
-        "Starts from Chuck's response:",
-        "tasks for each project and the",
-        "result that would change them"
+        "Goals and tasks for each project,",
+        "and the result that would change",
+        "them, starting from Chuck's response"
       ],
       "skills": [
         "lab-schedule, lab-week-log"
       ],
-      "existing": "lab-schedule (goals, milestones, tasks) and lab-week-log (day-by-day plan)",
-      "to_build": "Folded into lab-weekly-report, which opens next week's check-in by reading Chuck's response back."
+      "existing": "lab-schedule (goals, milestones, tasks), one project per run. lab-week-log (day-by-day plan) is in Chuck's account and not yet in the marketplace.",
+      "to_build": "lab-weekly-report will open next week's check-in by reading Chuck's response back."
     }
   ],
   "registry": {
@@ -209,13 +211,13 @@
     "status": "planned",
     "title": "Project registry",
     "lines": [
-      "One file per member lists each project: its repo, its Claude Project, where its data live, and its weekly state.",
-      "Steps 05 to 11 read it and run once for each project, so a member with two or more projects still sends one report."
+      "Each project repo will hold a project.yaml with its aim, next milestone, data pointers and weekly state. lab-registry will list each member's projects.",
+      "Steps 05 to 11 will read it and run once for each project, and a member with two or more projects will send one check-in."
     ],
     "skills": [
-      "registry.yaml"
+      "lab-registry"
     ],
     "existing": "None. Each reporting skill handles one project per run today.",
-    "to_build": "A per-member registry file that every weekly skill reads."
+    "to_build": "We will create a private lab-registry repository with one file per member, and a project.yaml in each project repo."
   }
 }

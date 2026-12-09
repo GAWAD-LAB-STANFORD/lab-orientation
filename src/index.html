@@ -39,7 +39,7 @@
   <div class="container">
     <span class="eyebrow">Lab orientation</span>
     <h1>Welcome to the Gawad <em class="accent">Lab</em></h1>
-    <p class="lede">This site takes a new member through the lab's research, its GitHub organization and its Claude workspace. It then lays out the weekly cycle that each project runs on, from reading the field to the weekly check-in that Chuck responds to.</p>
+    <p class="lede">A new member joins the lab's GitHub organization, Claude workspace and Sherlock cluster in week one. Each project then runs a weekly cycle, from reading the field to Chuck's response and the plan for the next week.</p>
     <div class="status-note">
       <span><strong>Working schematic.</strong> Steps marked <span class="chip chip-planned">Planned</span> have no code yet. We will build them in the order under <a href="#build">Build plan</a>.</span>
       <span class="muted">Updated {{UPDATED}}</span>
@@ -52,17 +52,16 @@
     <div class="section-head">
       <span class="eyebrow">The schematic</span>
       <h2>From first day to the weekly <em class="accent">cycle</em></h2>
-      <p>Each member joins once and then runs the weekly cycle for every project they hold. Blue steps are done by the member working with the lab's agent skills. Amber steps belong to a person. The skill under each box is the one that runs that step, or will run it once built.</p>
+      <p>Each member joins once and then runs the weekly cycle for every project they hold. The member does the blue steps with the lab's agent skills. Chuck does the amber steps. He adds the accounts in step 02 and responds to the check-in in step 10. The name under each box is the skill that runs that step, or the planned skill that will run it.</p>
     </div>
+    <p class="caption mobile-only">Scroll sideways to see the full cycle.</p>
     <div class="schematic-wrap">
 {{SCHEMATIC}}
     </div>
     <div class="legend" aria-label="Legend">
       <span><i class="swatch swatch-agent"></i>Member with agent skills</span>
-      <span><i class="swatch swatch-human"></i>A person decides</span>
-      <span><span class="chip chip-built">Built</span> skill exists in the lab</span>
-      <span><span class="chip chip-partial">Partial</span> covered in part by existing skills</span>
-      <span><span class="chip chip-planned">Planned</span> to be built</span>
+      <span><i class="swatch swatch-human"></i>Chuck</span>
+{{LEGEND}}
     </div>
   </div>
 </section>
@@ -72,7 +71,7 @@
     <div class="section-head">
       <span class="eyebrow">Week one</span>
       <h2>Join the <em class="accent">lab</em></h2>
-      <p>A new member does these four steps once. Steps 03 and 04 repeat whenever a member takes on a new project or the lab adds a skill.</p>
+      <p>A new member does steps 01 and 02 once. Step 03 runs again for each new project, and step 04 runs again when the lab adds a skill.</p>
     </div>
     <div class="cards">
       <article class="card planned">
@@ -93,7 +92,7 @@
         <ul>
           <li><strong>GitHub.</strong> Send Chuck your GitHub username and he adds you to <a href="https://github.com/GAWAD-LAB-STANFORD">GAWAD-LAB-STANFORD</a>.</li>
           <li><strong>Claude.</strong> Chuck adds your Stanford email to the Gawad Lab organization in Claude.</li>
-          <li><strong>Sherlock.</strong> Stanford's research cluster, where the lab's sequencing pipelines run. Chuck sponsors the account.</li>
+          <li><strong>Sherlock.</strong> Sherlock is Stanford's research cluster, where the lab's sequencing pipelines run. Send Chuck your SUNet ID, and he requests the account from Stanford Research Computing.</li>
         </ul>
       </article>
       <article class="card planned">
@@ -102,15 +101,16 @@
         <p>For each project, the setup skill will:</p>
         <ul>
           <li>create a repository in the lab organization from the lab's project template</li>
-          <li>create a shared Claude Project with the project's question and key papers</li>
-          <li>add the project to the member's registry</li>
+          <li>create a shared classic Claude Project, with Project coordinator turned off, holding the project's question and key papers</li>
+          <li>add the project to the member's file in lab-registry</li>
         </ul>
         <p class="skill">lab-project-setup</p>
       </article>
       <article class="card">
         <div class="k"><span>04 · Tools</span><span class="chip chip-partial">Partial</span></div>
         <h3>Lab marketplace</h3>
-        <p>The lab's skills live in <a href="https://github.com/GAWAD-LAB-STANFORD/gawad-lab-marketplace">gawad-lab-marketplace</a>. Today a member installs the toolkit from that repository. We will sync the marketplace into the Claude organization's settings and mark the lab plugins Required, so they arrive with each new seat in chat, Cowork and Claude Code.</p>
+        <p>The lab's Claude plugins live in <a href="https://github.com/GAWAD-LAB-STANFORD/gawad-lab-marketplace">gawad-lab-marketplace</a>, and a member installs the toolkit from that repository today. The SH800 flow-cytometry skills live in SH800_Flow_Pipeline, and lab-week-log is not yet in either.</p>
+        <p>An Owner of the lab's Claude Team or Enterprise organization will make the marketplace repository private, sync it in Organization settings, and mark the lab plugins Required. The plugins then reach each member in chat, in Cowork, and in Claude Code sessions signed in to that organization.</p>
         <p class="skill">gawad-lab-toolkit 0.1.0</p>
       </article>
     </div>
@@ -122,7 +122,7 @@
     <div class="section-head">
       <span class="eyebrow">Every week</span>
       <h2>One cycle per <em class="accent">project</em></h2>
-      <p>Each project runs steps 05 to 11 every week. A member with two projects runs the cycle twice and still sends Chuck one check-in, with a section for each project.</p>
+      <p>Each project runs steps 05 to 11 every week. A member with two projects runs the cycle twice and sends Chuck one check-in, with a section for each project.</p>
     </div>
     <div class="cards">
       <article class="card">
@@ -138,17 +138,17 @@
       <article class="card planned">
         <div class="k"><span>07 · Data</span><span class="chip chip-planned">Planned</span></div>
         <h3>Find public data</h3>
-        <p>Search the public archives for datasets that test or extend the question before generating new data. Start from the lab's own deposits, such as the AML project SCPCP000007 in the ALSF Single-cell Pediatric Cancer Atlas. Record each accession and its access tier.</p>
+        <p>Search the public archives for datasets that test or extend the question before generating new data. Start from the lab's own deposits, such as the AML project SCPCP000007 in the ALSF Single-cell Pediatric Cancer Atlas. Record each accession and its access tier in the project's data folder.</p>
         <ul>
-          <li><strong>Agent can query now.</strong> GEO, ArrayExpress, MGnify, cBioPortal and gnomAD, through the Claude Science plugins.</li>
-          <li><strong>Open, no lab plugin yet.</strong> CZ CELLxGENE, the Human Cell Atlas, open GDC files, ENA, Zenodo.</li>
-          <li><strong>Controlled access.</strong> dbGaP (TARGET), EGA, St. Jude Cloud, SMaHT, the NIMH Data Archive. The member files the request and Chuck signs off. Agents work from accession numbers and study metadata only.</li>
+          <li><strong>Agents can query.</strong> Once the Claude Science plugins are installed, they reach GEO, ArrayExpress, MGnify, cBioPortal and gnomAD.</li>
+          <li><strong>Open without a plugin.</strong> CZ CELLxGENE, the Human Cell Atlas, open GDC files, ENA, Zenodo and SMaHT open data have public portals or APIs, and no lab skill reaches them yet.</li>
+          <li><strong>Controlled access.</strong> dbGaP-authorized data, including TARGET and SMaHT protected data, EGA, St. Jude Cloud and the NIMH Data Archive need an approved request. For dbGaP, Chuck submits the data access request and lists the member on it, and Stanford's Signing Official co-signs. Agents work from accession numbers and study metadata.</li>
         </ul>
       </article>
       <article class="card">
         <div class="k"><span>08 · Analyze</span><span class="chip chip-partial">Partial</span></div>
         <h3>Analyze and graph</h3>
-        <p>Write R scripts that read the data files and draw the figures. Sequencing data go through the lab's Sherlock pipelines, listed on the <a href="https://github.com/GAWAD-LAB-STANFORD">GitHub organization page</a>.</p>
+        <p>Write R scripts that read the data files and draw the figures. Sequencing data go through the lab's Sherlock pipelines, listed on the <a href="https://github.com/GAWAD-LAB-STANFORD">GitHub organization page</a>. Stanford approves Sherlock for low- and moderate-risk data, and not for NIH controlled-access data or PHI.</p>
       </article>
     </div>
 
@@ -160,7 +160,7 @@
     <div class="section-head">
       <span class="eyebrow">The weekly check-in</span>
       <h2>Ask for what Chuck needs to <em class="accent">respond</em></h2>
-      <p>Chuck gives one of {{N_RESPONSES}} responses each week. Five apply to each project and one to the member's projects as a whole. The check-in asks each member the {{N_QUESTIONS}} questions below, and each question is there because one of those responses depends on it. <span class="chip chip-planned">Draft for Chuck to set</span></p>
+      <p>{{RESPONSE_SENTENCE}} The check-in covers the {{N_QUESTIONS}} questions below, {{N_PROJECT_Q}} for each project and {{N_MEMBER_Q}} for the member as a whole. The third column names the responses each question informs. <span class="chip chip-planned">Draft for Chuck to set</span></p>
     </div>
 
     <div class="resp-grid">
@@ -168,7 +168,7 @@
     </div>
 
     <h3 style="margin-top:2.25rem">The questions</h3>
-    <p class="muted" style="max-width:80ch">The skill fills what it can from the registry, last week's check-in and the member's data files, then asks only what is missing, two to four questions at a time. An answer the member cannot give is reported as missing. The check-in carries no patient identifiers and no controlled-access data.</p>
+    <p class="muted" style="max-width:80ch">lab-weekly-report will fill what it can from the registry, last week's check-in and the project repository, then ask for what is missing, two to four questions at a time. It will report any answer the member cannot give as missing. {{DATA_RULE}}</p>
     <div class="table-wrap">
       <table class="qtable">
         <thead><tr><th>#</th><th>The skill asks</th><th>Lets Chuck decide</th></tr></thead>
@@ -181,27 +181,29 @@
     <div class="report" style="margin-top:2.5rem">
       <div>
         <h3>When a project needs a response</h3>
-        <p>The skill marks a project <span class="rtag rtag-flag">Response needed</span> when</p>
+        <p>The skill will mark a project <span class="rtag rtag-flag">Response needed</span> when</p>
         <ul class="flags">
 {{FLAGS}}
         </ul>
-        <p>Every other project is marked FYI, and Continue is its default. Chuck's response goes into the project's state, and next week's check-in opens by reading it back to the member.</p>
-        <p>Three lab skills ask parts of this today: <code>lab-schedule</code>, <code>lab-week-log</code> and <code>lab-results-report</code>. We will merge them into <code>lab-weekly-report</code>, which reads this question set from <code>checkin.json</code> in this repository.</p>
+        <p>It will mark every other project FYI, with Continue as its default response. It will save Chuck's response in the project's state and open next week's check-in by reading that response back to the member.</p>
+        <p>Two toolkit skills, <code>lab-schedule</code> and <code>lab-results-report</code>, ask parts of this today, and so does <code>lab-week-log</code>, which is in Chuck's Claude account and not yet in the marketplace. We will merge them into <code>lab-weekly-report</code>, which will read this question set from <code>checkin.json</code> in this repository.</p>
       </div>
       <div class="report-page" aria-label="Example layout of the weekly check-in report">
+        <p class="mock-caption">Example layout</p>
         <div class="meta">
           <b>Member</b><span>Name, role</span>
           <b>Week of</b><span>date</span>
-          <b>Days per project</b><span>A: 3 · B: 2 (question 11)</span>
+          <b>Days per project</b><span>A: n · B: n, from {q:days}</span>
+          <b>Chuck</b><span><span class="rtag rtag-rebalance">Shift time</span> across projects</span>
         </div>
         <div class="proj">
           <h4>Project A <span class="rtag rtag-flag">Response needed</span></h4>
           <ol>
-            <li>Last week's plan: done, slipped, dropped</li>
-            <li>Result: figure, numbers with source files, controls</li>
-            <li>Decision for Chuck: options, recommendation, date</li>
-            <li>Waiting on: orders, runs, data access</li>
-            <li>Next week: goals, and the result that would change them</li>
+            <li>Last week: done, slipped, dropped, unplanned work, and whether the change-of-plan result happened</li>
+            <li>Result: figure, n as patients and as cells, controls, sources, and what it means for the hypothesis</li>
+            <li>For Chuck: a decision, a draft or a conversation, with a date</li>
+            <li>Blocked or waiting: on whom, the date, the cost, the step it holds up</li>
+            <li>Next week: goals, the result that would change them, the next milestone</li>
           </ol>
           <p class="respline">Chuck: <span class="rtag rtag-continue">Continue</span> <span class="rtag rtag-change">Change course</span> <span class="rtag rtag-stop">Stop</span> <span class="rtag rtag-unblock">Unblock</span> <span class="rtag rtag-meet">Meet</span></p>
         </div>
@@ -215,12 +217,12 @@
   </div>
 </section>
 
-<section class="section section-alt" id="skills">
+<section class="section" id="skills">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Skill map</span>
       <h2>What exists and what we will <em class="accent">build</em></h2>
-      <p>One row per step in the schematic. The same file draws both the schematic and this table.</p>
+      <p>The table has one row per step in the schematic. build.py draws the table and the schematic from the same file, components.json.</p>
     </div>
     <div class="table-wrap">
       <table>
@@ -233,31 +235,31 @@
   </div>
 </section>
 
-<section class="section" id="rules">
+<section class="section section-alt" id="rules">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Working rules</span>
       <h2>How we work with <em class="accent">agents</em></h2>
-      <p>Agents run much of the work in the middle of each cycle. A scientist decides what to test and checks what comes back. These rules apply to every analysis and every report, whoever or whatever wrote it.</p>
+      <p>Members run the weekly cycle with the lab's agent skills. A scientist decides what to test and checks what comes back. These rules apply to each analysis and report, whether a person or an agent wrote it.</p>
     </div>
     <ol class="rules">
-      <li><strong>Every number has a source.</strong> It comes from a file you read or a command you ran, and the report names which.</li>
-      <li><strong>Compute values from the data.</strong> Scripts read the data files. A constant typed into a script is labeled as a choice and not as a result.</li>
-      <li><strong>A negative result carries its denominator and a positive control.</strong> "0 of N cells checked" is a result. "0" alone is not.</li>
-      <li><strong>Figures are drawn in R</strong> from the data files, and every figure is opened and checked before it goes in a report.</li>
+      <li><strong>Give every number its source.</strong> Each number comes from a file you read or a command you ran, and the report names that file or command.</li>
+      <li><strong>Compute values from the data.</strong> Scripts read the data files. Label any constant typed into a script, such as a tolerance or a window, as a chosen value.</li>
+      <li><strong>Report a negative result with its denominator and a positive control.</strong> Write "0 of N cells checked", and name the positive control that shows the method detected a known positive.</li>
+      <li><strong>Draw figures in R</strong> from the data files, and open and check each figure before it goes in a report.</li>
       <li><strong>Tune on a few samples first.</strong> Settle a pipeline on hard cases plus a negative control, then run the full cohort once.</li>
-      <li><strong>A person signs off.</strong> Nothing leaves the lab, for the bench, a paper or the clinic, until a scientist has checked it.</li>
-      <li><strong>Patient data stay out of prompts.</strong> Stanford does not approve Claude for protected health information, and NIH bars sending controlled-access data to generative AI tools. Agents work from accession numbers, study metadata and de-identified summaries.</li>
+      <li><strong>A scientist signs off.</strong> A scientist checks each agent result before it is used at the bench, in a paper or in a clinical report.</li>
+      <li><strong>Keep patient data out of prompts.</strong> Stanford approves Claude Chat, Claude Code and Cowork for low-, moderate- and high-risk data, and protected health information goes only through the Stanford AI API Gateway. NIH notice NOT-OD-25-081 states that putting controlled-access data into public generative AI tools through prompts violates the Data Use Certification. Agents work from accession numbers, study metadata and de-identified summaries.</li>
     </ol>
   </div>
 </section>
 
-<section class="section section-alt" id="build">
+<section class="section" id="build">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Build plan</span>
       <h2>Where the code will <em class="accent">go</em></h2>
-      <p>New skills go into the lab marketplace as a second plugin, beside the toolkit that exists today. The project template is its own repository. This site holds the schematic and the component list that drives it.</p>
+      <p>New skills will go into the lab marketplace as a second plugin, gawad-lab-onboarding, beside gawad-lab-toolkit. The project template and the member registry will each be their own repository. This repository holds the schematic, the check-in questions and the files that draw them.</p>
     </div>
 <pre class="tree"><span class="b">GAWAD-LAB-STANFORD/</span>
 ├── <span class="b">gawad-lab-marketplace/</span>          <span class="c"># the lab's Claude plugins</span>
@@ -266,32 +268,36 @@
 │       │                             <span class="c">#   lab-results-report, lab-schedule</span>
 │       └── <span class="p">gawad-lab-onboarding/</span>     <span class="c"># planned</span>
 │           └── skills/
-│               ├── <span class="p">lab-orientation/</span>        <span class="c"># step 01</span>
-│               ├── <span class="p">lab-project-setup/</span>      <span class="c"># step 03, writes the registry</span>
+│               ├── <span class="p">lab-orientation/</span>        <span class="c"># steps 01 and 02</span>
+│               ├── <span class="p">lab-project-setup/</span>      <span class="c"># step 03, adds the project to lab-registry</span>
 │               ├── <span class="p">lab-literature/</span>         <span class="c"># step 05</span>
 │               ├── <span class="p">lab-experiment-design/</span>  <span class="c"># step 06</span>
 │               ├── <span class="p">lab-dataset-finder/</span>     <span class="c"># step 07</span>
-│               ├── <span class="p">lab-pipelines/</span>          <span class="c"># step 08, runs the Sherlock pipelines</span>
-│               └── <span class="p">lab-weekly-report/</span>       <span class="c"># steps 09 and 11, one report per member</span>
+│               ├── <span class="p">lab-pipelines/</span>          <span class="c"># step 08, submits the Sherlock pipelines</span>
+│               └── <span class="p">lab-weekly-report/</span>       <span class="c"># steps 09 to 11, one check-in per member</span>
 ├── <span class="p">lab-project-template/</span>           <span class="c"># planned: copied once per project by step 03</span>
 │   ├── README.md                     <span class="c"># question, aims, people</span>
-│   ├── project.yaml                  <span class="c"># the registry entry for this project</span>
+│   ├── project.yaml                  <span class="c"># aim, next milestone, data pointers, weekly state</span>
 │   ├── literature/                   <span class="c"># reading notes</span>
 │   ├── design/                       <span class="c"># experiment designs</span>
 │   ├── data/                         <span class="c"># pointers and accessions only, never raw or patient data</span>
 │   ├── analysis/                     <span class="c"># R scripts</span>
 │   ├── figures/
 │   └── reports/weekly/
+├── <span class="p">lab-registry/</span>                   <span class="c"># planned, private: one file per member</span>
+│   └── &lt;member&gt;.yaml                <span class="c"># lists the member's project repos</span>
 └── <span class="b">lab-orientation/</span>                <span class="c"># this site</span>
     ├── components.json               <span class="c"># every box in the schematic, with its status</span>
-    ├── build.py                      <span class="c"># draws the schematic and the skill map</span>
+    ├── checkin.json                  <span class="c"># the weekly check-in questions and responses</span>
+    ├── src/index.html                <span class="c"># the page text</span>
+    ├── build.py                      <span class="c"># draws the schematic, the skill map and the check-in</span>
     └── docs/                         <span class="c"># the published page</span></pre>
 
     <div class="phases" style="margin-top:1.75rem">
-      <div class="phase"><h3>1 · Join</h3><p>lab-orientation, lab-project-setup, the project template and the registry. Sync the marketplace into the Claude organization.</p></div>
-      <div class="phase"><h3>2 · Report</h3><p>Merge the three reporting skills into lab-weekly-report, reading the registry, with one section per project.</p></div>
-      <div class="phase"><h3>3 · Research</h3><p>lab-literature, lab-experiment-design and lab-dataset-finder.</p></div>
-      <div class="phase"><h3>4 · Pipelines</h3><p>lab-pipelines, which submits the lab's Sherlock pipelines and reads their outputs back into R.</p></div>
+      <div class="phase"><h3>1 · Join</h3><p>Build lab-orientation, lab-project-setup, the project template and lab-registry, and sync the marketplace into the Claude organization.</p></div>
+      <div class="phase"><h3>2 · Check-in</h3><p>Merge the three reporting skills into lab-weekly-report, which will read the registry and ask the check-in questions for each project.</p></div>
+      <div class="phase"><h3>3 · Research</h3><p>Build lab-literature, lab-experiment-design and lab-dataset-finder.</p></div>
+      <div class="phase"><h3>4 · Pipelines</h3><p>Build lab-pipelines, which will submit the lab's Sherlock pipelines and read their outputs back into R.</p></div>
     </div>
   </div>
 </section>

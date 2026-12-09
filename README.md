@@ -13,13 +13,14 @@ no code yet.
 | Path | What it is |
 | :-- | :-- |
 | `components.json` | Every box in the schematic: its step, status, the existing skills, and what we will build |
+| `checkin.json` | The weekly check-in: Chuck's responses, the questions asked of each member, and the rules that mark a project as needing a response. The planned lab-weekly-report skill will read the same file |
 | `src/index.html` | The page text, with `{{SCHEMATIC}}` and `{{SKILL_ROWS}}` where the generated parts go |
-| `build.py` | Draws the schematic SVG and the skill-map table from `components.json` and writes `docs/index.html` |
+| `build.py` | Draws the schematic SVG and the skill-map table from `components.json`, renders the check-in from `checkin.json`, numbers the questions, and writes `docs/index.html` |
 | `docs/` | The published site. GitHub Pages serves this folder from `main` |
 
 ## Updating
 
-1. Change a step's status or text in `components.json`, or the page text in `src/index.html`.
+1. Change a step's status or text in `components.json`, a check-in question in `checkin.json`, or the page text in `src/index.html`. Refer to a question as `{q:key}` and the build writes its number.
 2. Run `python3 build.py`. It needs only the Python standard library.
 3. Commit `docs/index.html` with the source change and push to `main`. GitHub Pages republishes the site.
 
