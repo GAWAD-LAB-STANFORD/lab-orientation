@@ -1,5 +1,5 @@
 {
-  "_about": "The weekly check-in, designed backward from Chuck's response. build.py numbers the questions in the order below and replaces each {q:key} with 'question N'. The planned lab-weekly-report skill will ask these same questions, so this file is the single source for both. Draft for Chuck to set.",
+  "_about": "The weekly check-in, designed backward from Chuck's response. build.py numbers the questions in the order below and replaces each {q:key} with 'question N'. lab-weekly-report asks these same questions, so this file is the single source for both. Draft for Chuck to set.",
   "responses": [
     {
       "key": "continue",
