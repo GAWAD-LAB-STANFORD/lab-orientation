@@ -193,7 +193,7 @@ section[id] { scroll-margin-top: 100px; }
 }
 .rtag-save { background: #fff; border: 1px dashed var(--primary-light); color: var(--primary); }
 
-/* The scientist's C-3PO: framed images in the header, beside the working rules and beside the build plan. */
+/* The scientist's C-3PO: the notebook sketch in the header and the patent beside the build plan. */
 :root { --droid-gold: #C9A227; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 300px); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .hero-text .status-note, .droid-note { box-sizing: border-box; width: 100%; max-width: 46rem; }
@@ -203,7 +203,7 @@ section[id] { scroll-margin-top: 100px; }
 .section-alt .droid-figure { box-shadow: none; }
 .droid-figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .droid-figure figcaption { margin-top: .5rem; font-size: .8rem; line-height: 1.4; color: var(--muted); }
-.rules-grid, .build-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.build-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .build-grid .tree { margin: 0; min-width: 0; }
-@media (max-width: 1100px) { .rules-grid, .build-grid { grid-template-columns: 1fr; } .rules-grid .droid-figure, .build-grid .droid-figure { max-width: 320px; margin-inline: auto; } }
+@media (max-width: 1100px) { .build-grid { grid-template-columns: 1fr; } .build-grid .droid-figure { max-width: 320px; margin-inline: auto; } }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-grid .droid-figure { max-width: 320px; margin-inline: auto; } }
