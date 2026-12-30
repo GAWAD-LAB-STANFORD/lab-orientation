@@ -27,7 +27,9 @@ H = 196                      # box height
 W = 262                      # box width in the four-across rows
 XS = [24, 326, 628, 930]     # left edges of the four columns
 Y1 = 56                      # week-one row
-Y2 = Y1 + H + 86             # weekly top row
+YC = Y1 + H + 86             # the two checks before a new idea or experiment
+CH, CW = 150, 564            # their height and width
+Y2 = YC + CH + 86            # weekly top row
 Y3 = Y2 + H + 60             # weekly bottom row
 YR = Y3 + H + 46             # project record bar and the paper box
 RH = 150                     # their height
@@ -61,8 +63,9 @@ def box(c, x, y, w, h=H):
 def schematic_desc():
     """Screen-reader description, built from the box titles so it cannot go stale."""
     week = ", ".join(c["title"].lower() for c in DATA["week_one"])
+    checks = " ".join(c["title"] for c in DATA["checks"])
     cycle = ", ".join(c["title"].lower() for c in DATA["weekly"])
-    return (f"In week one a new member works through {week}. Every week, each project then runs through {cycle}, "
+    return (f"In week one a new member works through {week}. Before a new idea or a new experiment, two checks ask: {checks} Every week, each project then runs through {cycle}, "
             f"and returns to the first weekly step. Under the cycle, each project's record holds its goals, dated estimates, "
             f"and methods and results entries, which step 12 assembles into the paper.")
 
@@ -105,9 +108,15 @@ def schematic():
         s.append(box(c, x, Y1, W))
     for x in XS[:-1]:
         s.append(f'<path class="fb" d="M{x+W} {mid(Y1)} H{x+W+32}"/>')
-    # Down into the weekly cycle
+    # Down into the two checks, then into the weekly cycle
     turn = Y1 + H + 34
-    s.append(f'<path class="fb" d="M{right_mid} {Y1+H} V{turn} H{left_mid} V{Y2-8}"/>')
+    s.append(f'<path class="fb" d="M{right_mid} {Y1+H} V{turn} H{left_mid} V{YC-8}"/>')
+    s.append(f'<text class="lab" x="{left_mid+36}" y="{YC-20}">BEFORE A NEW IDEA OR EXPERIMENT · DON\'T REINVENT THE WHEEL</text>')
+    for c, x in zip(DATA["checks"], (24, 628)):
+        s.append(box(c, x, YC, CW, CH))
+    s.append(f'<path class="fb" d="M{24+CW} {YC+CH//2} H{628-8}"/>')
+    turn = YC + CH + 34
+    s.append(f'<path class="fb" d="M{right_mid} {YC+CH} V{turn} H{left_mid} V{Y2-8}"/>')
     s.append(f'<text class="lab" x="{left_mid+36}" y="{Y2-20}">EVERY WEEK · FOR EACH PROJECT</text>')
     # Weekly top row: 05 06 07 08
     for cid, x in zip(["05", "06", "07", "08"], XS):
@@ -146,7 +155,7 @@ CHIP_HTML = {"built": '<span class="chip chip-built">Built</span>',
              "person": '<span class="chip chip-human">Chuck</span>'}
 LEGEND_TEXT = {"built": "skill exists in the lab", "partial": "covered in part by existing skills",
                "planned": "to be built", "person": "done by Chuck"}
-ALL = DATA["week_one"] + DATA["weekly"] + [DATA["registry"], DATA["paper"]]
+ALL = DATA["week_one"] + DATA["checks"] + DATA["weekly"] + [DATA["registry"], DATA["paper"]]
 
 # ---------- Weekly check-in ----------
 CHECKIN = json.loads((ROOT / "checkin.json").read_text())

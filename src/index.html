@@ -24,6 +24,7 @@
       <li><a href="#schematic">Schematic</a></li>
       <li><a href="#week-one">Week one</a></li>
       <li><a href="#record">Project record</a></li>
+      <li><a href="#prior-work">Prior work</a></li>
       <li><a href="#weekly">Every week</a></li>
       <li><a href="#checkin">Check-in</a></li>
       <li><a href="#skills">Skill map</a></li>
@@ -60,7 +61,7 @@
     <div class="section-head">
       <span class="eyebrow">The schematic</span>
       <h2>From first day to the <em class="accent">paper</em></h2>
-      <p>Each member joins once and then runs the weekly cycle for every project they hold. Each project's record collects its goals, dates, methods and results, and step 12 turns them into a paper. The member does the blue steps with the lab's agent skills. Chuck does the amber steps. He adds the accounts in step 02 and responds to the check-in in step 10. The name under each box is the skill that runs that step, or the planned skill that will run it.</p>
+      <p>Each member joins once and then runs the weekly cycle for every project they hold. Three checks, A to C, run before a new idea or a new experiment starts. Each project's record collects its goals, dates, methods and results, and step 12 turns them into a paper. The member does the blue steps with the lab's agent skills. Chuck does the amber steps. He adds the accounts in step 02 and responds to the check-in in step 10. The name under each box is the skill that runs that step, or the planned skill that will run it.</p>
     </div>
     <p class="caption mobile-only">Scroll sideways to see the full cycle.</p>
     <div class="schematic-wrap">
@@ -120,7 +121,7 @@
         <h3>Gawad-Lab-Co-Scientists</h3>
         <p>The lab's Claude plugins live in a private marketplace, <a href="https://github.com/GAWAD-LAB-STANFORD/Gawad-Lab-Co-Scientists">Gawad-Lab-Co-Scientists</a>. It holds gawad-lab-toolkit and gawad-lab-onboarding. A member installs them from that repository today, with the commands in its README. The SH800 flow-cytometry skills live in SH800_Flow_Pipeline, and lab-week-log is not yet in either.</p>
         <p>Chuck administers the Gawad Lab organization in Claude. He will sync Gawad-Lab-Co-Scientists in Organization settings and mark the lab plugins Required. The plugins then reach each member in chat, in Cowork, and in Claude Code sessions signed in to that organization.</p>
-        <p class="skill">gawad-lab-toolkit 0.1.2 · gawad-lab-onboarding 0.3.0</p>
+        <p class="skill">gawad-lab-toolkit 0.1.4 · gawad-lab-onboarding 0.5.0</p>
       </article>
     </div>
   </div>
@@ -148,6 +149,33 @@
         <div class="k"><span>Paper record</span><span class="chip chip-built">Built</span></div>
         <h3>Methods and results as they happen</h3>
         <p>Each new or changed method gets a dated entry in <code>methods/</code>, with versions, parameters and n as patients and as cells. Each result gets a dated entry in <code>results/</code>, with its figure, controls and the source of every number. A later skill will assemble these into the paper's Methods and Results.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="prior-work">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Before a new idea or experiment</span>
+      <h2>Don't reinvent the <em class="accent">wheel</em></h2>
+      <p>Three checks run before the work starts. The first and the last compare the plan with the literature, and the one between them chooses which data to collect. Each leaves a record in the project's <code>prior-work/</code> folder, and the weekly check-in lists it for Chuck.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="k"><span>A · Idea check</span><span class="chip chip-built">Built</span></div>
+        <h3>Is the idea already published?</h3>
+        <p>lab-prior-ideas splits the idea into two to five elements and searches PubMed records, PubMed Central and preprints for papers that hold all of them, and for papers that hold all but one. The counts show where the gap is. The member names published papers that the search has to find, and the record can say "not found" only when the search finds them and every paper that holds all the elements in its title or abstract has been read. The record says what each close paper shows and leaves open.</p>
+      </article>
+      <article class="card">
+        <div class="k"><span>B · Data choice</span><span class="chip chip-built">Built</span></div>
+        <h3>Which data would fill the gap?</h3>
+        <p>lab-data-choice turns the gap into what has to be measured, at what level and in which cells. It checks which kinds of data can show that, from bulk and single-cell sequencing to proteomics, imaging and perturbation. Data the lab or the public archives already hold come first, then samples in hand. The options are ranked by how much has to be set up and by cost. Every price needs a quote, a price list or an order behind it, with its date.</p>
+      </article>
+      <article class="card">
+        <div class="k"><span>C · Design check</span><span class="chip chip-built">Built</span></div>
+        <h3>Is the experiment already optimized?</h3>
+        <p>lab-prior-designs lists the choices an experiment makes, such as the kit, the cell number, the depth and the controls. It searches protocol journals, protocols.io, comparisons, guidelines and methods sections. Each choice goes in the record as compared side by side, recommended, settled by the lab, only used, or not found, with its source. A script checks each number against the paper's text where that text is open. The member takes the settled choices and pilots the rest.</p>
       </article>
     </div>
   </div>
@@ -222,7 +250,7 @@
 {{FLAGS}}
         </ul>
         <p>Every other project is marked FYI, with Continue as its default response. Chuck records his responses with lab-checkin-response, and the member's next check-in opens by reading the response back.</p>
-        <p>lab-weekly-report and lab-checkin-response are in gawad-lab-onboarding 0.3.0. lab-weekly-report reads this question set from <code>checkin.json</code> in this repository, so the page and the skill ask the same questions. lab-schedule in gawad-lab-toolkit lays out the experiments day by day.</p>
+        <p>lab-weekly-report and lab-checkin-response are in gawad-lab-onboarding 0.5.0. lab-weekly-report reads this question set from <code>checkin.json</code> in this repository, so the page and the skill ask the same questions. lab-schedule in gawad-lab-toolkit lays out the experiments day by day.</p>
       </div>
       <div class="report-page" aria-label="Example layout of the weekly check-in report">
         <p class="mock-caption">Example layout</p>
@@ -300,12 +328,15 @@
 <pre class="tree"><span class="b">GAWAD-LAB-STANFORD/</span>
 ├── <span class="b">Gawad-Lab-Co-Scientists/</span>        <span class="c"># the lab's Claude plugin marketplace, private</span>
 │   └── plugins/
-│       ├── gawad-lab-toolkit/        <span class="c"># built, v0.1.2: lab-brainstorm, lab-protocol,</span>
+│       ├── gawad-lab-toolkit/        <span class="c"># built, v0.1.4: lab-brainstorm, lab-protocol,</span>
 │       │                             <span class="c">#   lab-results-report, lab-schedule</span>
-│       └── <span class="b">gawad-lab-onboarding/</span>     <span class="c"># built, v0.3.0</span>
+│       └── <span class="b">gawad-lab-onboarding/</span>     <span class="c"># built, v0.5.0</span>
 │           └── skills/
 │               ├── <span class="b">lab-orientation/</span>        <span class="c"># steps 01 and 02</span>
 │               ├── <span class="b">lab-project-setup/</span>      <span class="c"># step 03, goals, dates and the repository</span>
+│               ├── <span class="b">lab-prior-ideas/</span>        <span class="c"># check A, records in prior-work/</span>
+│               ├── <span class="b">lab-data-choice/</span>        <span class="c"># check B, records in prior-work/</span>
+│               ├── <span class="b">lab-prior-designs/</span>      <span class="c"># check C, records in prior-work/</span>
 │               ├── <span class="b">lab-literature/</span>         <span class="c"># step 05, notes in literature/</span>
 │               ├── <span class="b">lab-experiment-design/</span>  <span class="c"># step 06, designs in design/</span>
 │               ├── <span class="b">lab-dataset-finder/</span>     <span class="c"># step 07, datasets in project.json</span>
@@ -319,6 +350,7 @@
 │   ├── methods/                      <span class="c"># dated method entries for the paper</span>
 │   ├── results/                      <span class="c"># dated result entries for the paper</span>
 │   ├── literature/                   <span class="c"># reading notes</span>
+│   ├── prior-work/                   <span class="c"># checks of an idea, the data and the experiment before work starts</span>
 │   ├── design/                       <span class="c"># experiment designs</span>
 │   ├── data/                         <span class="c"># pointers and accessions only, never raw or patient data</span>
 │   ├── analysis/                     <span class="c"># R scripts</span>
@@ -335,7 +367,7 @@
     <div class="phases" style="margin-top:1.75rem">
       <div class="phase"><h3>1 · Join</h3><p>Built: lab-orientation, lab-project-setup and the project template. Chuck syncs Gawad-Lab-Co-Scientists into the Claude organization.</p></div>
       <div class="phase"><h3>2 · Check-in</h3><p>Built: lab-weekly-report, which asks the check-in questions for every active project, and lab-checkin-response, which records Chuck's responses.</p></div>
-      <div class="phase"><h3>3 · Research</h3><p>Built: lab-literature, lab-experiment-design and lab-dataset-finder.</p></div>
+      <div class="phase"><h3>3 · Research</h3><p>Built: lab-literature, lab-prior-ideas, lab-data-choice, lab-prior-designs, lab-experiment-design and lab-dataset-finder.</p></div>
       <div class="phase"><h3>4 · Pipelines</h3><p>Build lab-pipelines, which will submit the lab's Sherlock pipelines and read their outputs back into R.</p></div>
       <div class="phase"><h3>5 · Paper</h3><p>Build lab-paper-assembly, which will draft a paper's Methods and Results from the dated entries in methods/ and results/.</p></div>
     </div>

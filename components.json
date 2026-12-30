@@ -16,7 +16,7 @@
       "skills": [
         "lab-orientation"
       ],
-      "existing": "lab-orientation in gawad-lab-onboarding 0.3.0, released in Gawad-Lab-Co-Scientists.",
+      "existing": "lab-orientation in gawad-lab-onboarding 0.5.0, released in Gawad-Lab-Co-Scientists.",
       "to_build": "Reach every seat through organization sync."
     },
     {
@@ -52,7 +52,7 @@
       "skills": [
         "lab-project-setup"
       ],
-      "existing": "lab-project-setup in gawad-lab-onboarding 0.3.0, released in Gawad-Lab-Co-Scientists and tested end to end on a test project.",
+      "existing": "lab-project-setup in gawad-lab-onboarding 0.5.0, released in Gawad-Lab-Co-Scientists and tested end to end on a test project.",
       "to_build": "Reach every seat through organization sync."
     },
     {
@@ -68,11 +68,67 @@
         "plugins. Org sync is next."
       ],
       "skills": [
-        "gawad-lab-toolkit 0.1.2",
-        "gawad-lab-onboarding 0.3.0"
+        "gawad-lab-toolkit 0.1.4",
+        "gawad-lab-onboarding 0.5.0"
       ],
-      "existing": "The private marketplace Gawad-Lab-Co-Scientists holds gawad-lab-toolkit 0.1.2 and gawad-lab-onboarding 0.3.0.",
+      "existing": "The private marketplace Gawad-Lab-Co-Scientists holds gawad-lab-toolkit 0.1.4 and gawad-lab-onboarding 0.5.0.",
       "to_build": "Chuck will sync Gawad-Lab-Co-Scientists in the Gawad Lab organization's settings and mark the lab plugins Required."
+    }
+  ],
+  "checks": [
+    {
+      "id": "A",
+      "stage": "Idea check",
+      "tag": "IDEA CHECK",
+      "who": "agent",
+      "status": "built",
+      "title": "Is the idea already published?",
+      "lines": [
+        "Counts the papers that hold every part of",
+        "the idea, or all but one, tests the search on",
+        "a known paper, and reads the closest ones."
+      ],
+      "skills": [
+        "lab-prior-ideas"
+      ],
+      "existing": "lab-prior-ideas in gawad-lab-onboarding 0.5.0 splits an idea into elements, counts the papers that hold all of them and all but one, tests the search on a known paper, and records in prior-work/ whether the idea is published, partly published or not found.",
+      "to_build": "Reach every seat through organization sync."
+    },
+    {
+      "id": "B",
+      "stage": "Data choice",
+      "tag": "DATA CHOICE",
+      "who": "agent",
+      "status": "built",
+      "title": "Which data would fill the gap?",
+      "lines": [
+        "Bulk or single cell, DNA, RNA, protein or",
+        "imaging, and in which cells. Ranks the ways",
+        "to get those data by ease and by cost."
+      ],
+      "skills": [
+        "lab-data-choice"
+      ],
+      "existing": "lab-data-choice in gawad-lab-onboarding 0.5.0 turns a gap into what has to be measured, checks which of 39 kinds of data can show it, and ranks the ways to get those data by ease and cost. Every price needs a source and a date.",
+      "to_build": "Reach every seat through organization sync."
+    },
+    {
+      "id": "C",
+      "stage": "Design check",
+      "tag": "DESIGN CHECK",
+      "who": "agent",
+      "status": "built",
+      "title": "Is it already optimized?",
+      "lines": [
+        "What other labs use for each choice, and",
+        "whether they compared it side by side.",
+        "The pilot tests only what is not settled."
+      ],
+      "skills": [
+        "lab-prior-designs"
+      ],
+      "existing": "lab-prior-designs in gawad-lab-onboarding 0.5.0 searches protocol journals, protocols.io, comparisons, guidelines and methods sections, and records each choice in prior-work/ as compared, recommended, settled by the lab, only used, or not found.",
+      "to_build": "Reach every seat through organization sync."
     }
   ],
   "weekly": [
@@ -92,7 +148,7 @@
         "lab-literature",
         "lab-brainstorm"
       ],
-      "existing": "lab-literature in gawad-lab-onboarding 0.3.0 searches PubMed records and preprints through Europe PMC, marks retracted papers, writes one note per paper in literature/, and reruns saved searches for papers new since the last run. lab-brainstorm searches the literature for the background of a proposal.",
+      "existing": "lab-literature in gawad-lab-onboarding 0.5.0 searches PubMed records and preprints through Europe PMC, marks retracted papers, writes one note per paper in literature/, and reruns saved searches for papers new since the last run. lab-brainstorm searches the literature for the background of a proposal.",
       "to_build": "Reach every seat through organization sync."
     },
     {
@@ -110,7 +166,7 @@
         "lab-experiment-design",
         "lab-protocol, lab-schedule"
       ],
-      "existing": "lab-experiment-design in gawad-lab-onboarding 0.3.0 writes one design per experiment in design/, with controls, lead times and a sample size computed by its script. lab-protocol writes the procedure and lab-schedule lays out the experiments day by day.",
+      "existing": "lab-experiment-design in gawad-lab-onboarding 0.5.0 writes one design per experiment in design/, with controls, lead times and a sample size computed by its script. lab-protocol writes the procedure and lab-schedule lays out the experiments day by day.",
       "to_build": "Reach every seat through organization sync."
     },
     {
@@ -128,7 +184,7 @@
       "skills": [
         "lab-dataset-finder"
       ],
-      "existing": "lab-dataset-finder in gawad-lab-onboarding 0.3.0 searches eleven archives, reports each one's reach, and records chosen datasets with their access tier in project.json.",
+      "existing": "lab-dataset-finder in gawad-lab-onboarding 0.5.0 searches eleven archives, reports each one's reach, and records chosen datasets with their access tier in project.json.",
       "to_build": "Reach every seat through organization sync."
     },
     {
@@ -165,7 +221,7 @@
       "skills": [
         "lab-weekly-report"
       ],
-      "existing": "lab-weekly-report in gawad-lab-onboarding 0.3.0 asks the {{N_QUESTIONS}} check-in questions for every active project a member owns, marks the projects that need Chuck's response, and builds one report for Chuck.",
+      "existing": "lab-weekly-report in gawad-lab-onboarding 0.5.0 asks the {{N_QUESTIONS}} check-in questions for every active project a member owns, marks the projects that need Chuck's response, and builds one report for Chuck.",
       "to_build": "Reach every seat through organization sync."
     },
     {
