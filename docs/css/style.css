@@ -192,3 +192,15 @@ section[id] { scroll-margin-top: 100px; }
   td code { white-space: normal; }
 }
 .rtag-save { background: #fff; border: 1px dashed var(--primary-light); color: var(--primary); }
+
+/* The scientist's C-3PO: a gold accent in the header and beside the working rules. */
+:root { --droid-gold: #C9A227; --droid-gold-tint: #FBF5E1; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.droid-note { margin-top: 1.2rem; padding: .9rem 1.1rem; max-width: 72ch; background: var(--droid-gold-tint); border-left: 4px solid var(--droid-gold); border-radius: var(--radius-sm); color: var(--ink-soft); }
+.droid-note strong { color: var(--ink); }
+.droid-figure { margin: 0; padding: .6rem; background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--droid-gold); border-radius: var(--radius-sm); box-shadow: 0 6px 18px rgba(23,33,43,.08); }
+.droid-figure img { display: block; width: 100%; height: 330px; object-fit: cover; object-position: top; border-radius: 4px; }
+.droid-figure figcaption { margin-top: .5rem; font-size: .74rem; line-height: 1.35; color: var(--muted, #64707C); }
+.rules-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.droid-wide img { height: 360px; object-position: center 30%; }
+@media (max-width: 760px) { .hero-grid, .rules-grid { grid-template-columns: 1fr; } .droid-figure { max-width: 280px; } }

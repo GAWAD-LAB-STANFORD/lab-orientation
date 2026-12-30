@@ -37,14 +37,21 @@
 
 <main id="main">
 <section class="page-hero">
-  <div class="container">
+  <div class="container hero-grid">
+    <div class="hero-text">
     <span class="eyebrow">Lab orientation</span>
     <h1>Welcome to the Gawad <em class="accent">Lab</em></h1>
     <p class="lede">A new member joins the lab's GitHub organization, Claude workspace and Sherlock cluster in week one. Each project then runs a weekly cycle, from reading the field to Chuck's response and the plan for the next week, and its methods and results build up into a paper.</p>
     <div class="status-note">
       <span><strong>Working schematic.</strong> Steps marked <span class="chip chip-planned">Planned</span> have no code yet. We will build them in the order under <a href="#build">Build plan</a>.</span>
-      <span class="muted">Updated 17 December 2026</span>
+      <span class="muted">Updated 29 December 2026</span>
     </div>
+      <p class="droid-note"><strong>Claude is the scientist's C-3PO.</strong> It reads the literature, checks the numbers, drafts the record and keeps the protocol. The scientist decides, runs the bench and signs off on every result.</p>
+    </div>
+    <figure class="droid-figure">
+      <a href="assets/c3po-cdc-1977.jpg" title="Open the full image"><img src="assets/c3po-cdc-1977.jpg" alt="C-3PO standing in gold plating, from a 1977 United States Center for Disease Control poster on childhood immunization" width="634" height="1850" loading="lazy"></a>
+      <figcaption>C-3PO on a 1977 immunization poster from the U.S. Center for Disease Control. Image: <a href="https://commons.wikimedia.org/wiki/File:Parents_of_Earth,_are_your_children_fully_immunized%3F_(4647268251)_(cropped_to_C-3PO).jpg">National Library of Medicine, History of Medicine</a>, public domain. C-3PO is a character of Lucasfilm Ltd.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -383,6 +390,7 @@
       <h2>How we work with <em class="accent">agents</em></h2>
       <p>Members run the weekly cycle with the lab's agent skills. A scientist decides what to test and checks what comes back. These rules apply to each analysis and report, whether a person or an agent wrote it.</p>
     </div>
+    <div class="rules-grid">
     <ol class="rules">
       <li><strong>Give every number its source.</strong> Each number comes from a file you read or a command you ran, and the report names that file or command.</li>
       <li><strong>Compute values from the data.</strong> Scripts read the data files. Label any constant typed into a script, such as a tolerance or a window, as a chosen value.</li>
@@ -392,6 +400,11 @@
       <li><strong>A scientist signs off.</strong> A scientist checks each agent result before it is used at the bench, in a paper or in a clinical report.</li>
       <li><strong>Keep patient data out of prompts.</strong> Protected health information goes only through the Stanford AI API Gateway. NIH notice NOT-OD-25-081 states that putting controlled-access data into public generative AI tools through prompts violates the Data Use Certification. Agents work from accession numbers, study metadata and de-identified summaries.</li>
     </ol>
+    <figure class="droid-figure droid-wide">
+      <a href="assets/c3po-r2d2-smithsonian.jpg" title="Open the full image"><img src="assets/c3po-r2d2-smithsonian.jpg" alt="The original C-3PO and R2-D2 costumes in a glass case at the Smithsonian National Museum of American History" width="960" height="1280" loading="lazy"></a>
+      <figcaption>The original C-3PO and R2-D2 at the Smithsonian National Museum of American History. Photo: <a href="https://commons.wikimedia.org/wiki/File:Original_C-3PO_and_R2D2.jpg">DnieperSniper, Wikimedia Commons</a>, CC0. The droids assist, and the people in the story make the calls.</figcaption>
+    </figure>
+    </div>
   </div>
 </section>
 
